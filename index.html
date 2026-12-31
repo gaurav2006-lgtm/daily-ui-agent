@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Daily UI Design Agent</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { font-family: system-ui, -apple-system, sans-serif; background: #09090b; color: #f4f4f5; padding: 2.5rem 1.5rem; max-width: 1120px; margin: auto; }
+    h1 { font-size: 2rem; margin: 0 0 0.4rem; letter-spacing: -0.02em; }
+    p.sub { color: #a1a1aa; margin: 0 0 2.2rem; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.25rem; }
+    .card { background: #141418; border: 1px solid #27272a; border-radius: 14px; padding: 1.35rem; display: flex; flex-direction: column; gap: 0.55rem; transition: border-color 0.2s, transform 0.2s; }
+    .card:hover { border-color: #52525b; transform: translateY(-2px); }
+    .meta { display: flex; justify-content: space-between; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; color: #a1a1aa; }
+    .swatch { width: 10px; height: 10px; border-radius: 50%; display: inline-block; margin-right: 6px; vertical-align: middle; }
+    h3 { margin: 0.15rem 0; font-size: 1.25rem; }
+    .label { font-size: 0.85rem; color: #e4e4e7; }
+    .desc { font-size: 0.84rem; color: #a1a1aa; line-height: 1.45; margin: 0.1rem 0 0.6rem; }
+    a.btn { margin-top: auto; display: inline-block; background: #f4f4f5; color: #09090b; text-decoration: none; padding: 0.55rem 0.95rem; border-radius: 8px; font-weight: 600; font-size: 0.84rem; width: fit-content; }
+    a.btn:hover { background: #e4e4e7; }
+  </style>
+</head>
+<body>
+  <h1>Daily UI Design Agent</h1>
+  <p class="sub">Fresh, self-critiqued web designs & UI effects generated automatically every day.</p>
+  <div class="grid" id="gallery"></div>
+
+  <script>
+    fetch("./data/history.json")
+      .then((r) => r.json())
+      .then((items) => {
+        const gallery = document.getElementById("gallery");
+        if (!items.length) {
+          gallery.innerHTML = "<p style='color:#71717a;'>No designs yet. Run the GitHub Action workflow to generate your first one!</p>";
+          return;
+        }
+        items.slice().reverse().forEach((item) => {
+          const card = document.createElement("div");
+          card.className = "card";
+          card.innerHTML = `
+            <div class="meta">
+              <span>${item.date}</span>
+              <span>${item.category}</span>
+            </div>
+            <h3><span class="swatch" style="background:${item.accentColor || '#fff'}"></span>${item.brandName}</h3>
+            <div class="label"><strong>Style:</strong> ${item.aesthetic || "Modern"}</div>
+            <div class="label"><strong>Effect:</strong> ${item.signatureEffect}</div>
+            <p class="desc">${item.effectSummary}</p>
+            <a class="btn" href="./designs/${item.folder}/index.html" target="_blank">Open Live Design ↗</a>
+          `;
+          gallery.appendChild(card);
+        });
+      });
+  </script>
+</body>
+</html>
