@@ -1,1 +1,13 @@
-[]
+[
+  {
+    "date": "2026-12-31",
+    "folder": "2026-12-31-talweg",
+    "brandName": "TALWEG",
+    "category": "Architecture Studio",
+    "aesthetic": "Warm Travertine Monolithic",
+    "layoutTwist": "Offset tripartite vertical columns where project imagery expands dynamically while editorial index text remains pinned to an architectural bottom-rail datum",
+    "accentColor": "#B85430",
+    "signatureEffect": "Interactive blueprint CAD crosshair peel",
+    "effectSummary": "Hovering over photographic renders reveals an underlying vector CAD wireframe via an interactive SVG mask that tracks cursor velocity. A lightweight custom crosshair dynamically projects live X/Y structural coordinates along the grid axes."
+  }
+]

@@ -1,0 +1,43 @@
+{
+  "date": "2026-12-31",
+  "folder": "2026-12-31-talweg",
+  "brandName": "TALWEG",
+  "category": "Architecture Studio",
+  "aesthetic": "Warm Travertine Monolithic",
+  "layoutTwist": "Offset tripartite vertical columns where project imagery expands dynamically while editorial index text remains pinned to an architectural bottom-rail datum",
+  "colors": {
+    "background": "#F4F1EA",
+    "surface": "#E7E1D4",
+    "text": "#1A1816",
+    "accent": "#B85430"
+  },
+  "fonts": {
+    "heading": "Instrument Serif",
+    "body": "Space Grotesk"
+  },
+  "signatureEffect": "Interactive blueprint CAD crosshair peel",
+  "effectSummary": "Hovering over photographic renders reveals an underlying vector CAD wireframe via an interactive SVG mask that tracks cursor velocity. A lightweight custom crosshair dynamically projects live X/Y structural coordinates along the grid axes.",
+  "imageKeywords": [
+    "concrete brutalism",
+    "travertine interior",
+    "minimalist pavilion"
+  ],
+  "images": [
+    {
+      "keyword": "concrete brutalism",
+      "url": "https://images.unsplash.com/photo-1546414701-81cc6963c67f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTgxNjI1fDB8MXxzZWFyY2h8MXx8Y29uY3JldGUlMjBicnV0YWxpc218ZW58MHwwfHx8MTc5ODc0MTk2NHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "photographer": "Simone Hutsch"
+    },
+    {
+      "keyword": "travertine interior",
+      "url": "https://images.unsplash.com/photo-1763485956229-a5e1396f7d3a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTgxNjI1fDB8MXxzZWFyY2h8MXx8dHJhdmVydGluZSUyMGludGVyaW9yfGVufDB8MHx8fDE3OTg3NDE5NjV8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "photographer": "Peter Muniz"
+    },
+    {
+      "keyword": "minimalist pavilion",
+      "url": "https://images.unsplash.com/photo-1781448009979-418f192d1d58?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTgxNjI1fDB8MXxzZWFyY2h8MXx8bWluaW1hbGlzdCUyMHBhdmlsaW9ufGVufDB8MHx8fDE3OTg3NDE5NjV8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "photographer": "Aurora Song"
+    }
+  ],
+  "lessonLearned": "For high-concept architectural or precision tools, pair continuous velocity tracking with lerped CSS custom properties (--peel-radius, --cursor-x) to turn static SVG blueprints into living interactive crosshairs with boundary-clamped HUD badges."
+}

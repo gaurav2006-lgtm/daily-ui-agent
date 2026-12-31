@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TALWEG — Atelier for Monolithic &amp; Tectonic Architecture</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+  <script src="script.js" defer></script>
+</head>
+<body class="mineral-theme">
+  <div class="site-grid-overlay" aria-hidden="true"></div>
+  <div class="architectural-ruler x-ruler" aria-hidden="true"></div>
+  <div class="architectural-ruler y-ruler" aria-hidden="true"></div>
+
+  <!-- Top Architectural Header Datum -->
+  <header class="site-header">
+    <div class="header-meta-left">
+      <div class="header-meta-row">
+        <span class="brand-tag">MONOLITHIC ATLAS</span>
+        <span class="status-ticker"><span class="pulse-dot"></span>CAD ENGINE 4.8 // NOMINAL</span>
+      </div>
+      <span class="studio-coords">46°31'12.4"N 6°38'01.9"E — BASEL / KYOTO / TIVOLI</span>
+    </div>
+    <div class="brand-core">
+      <a href="#" class="brand-title">TALWEG</a>
+      <span class="brand-sub">ATELIER DE TECTONIQUE MINÉRALE</span>
+    </div>
+    <nav class="header-nav">
+      <a href="#tripartite-stage" class="nav-item active"><span class="nav-num">01</span><span class="nav-label">STRATA FOLIO</span></a>
+      <a href="#strata-section" class="nav-item"><span class="nav-num">02</span><span class="nav-label">LITHIC SPECIMENS</span></a>
+      <a href="#manifesto" class="nav-item"><span class="nav-num">03</span><span class="nav-label">DOCTRINE</span></a>
+      <a href="#contact" class="nav-item"><span class="nav-num">04</span><span class="nav-label">DISPATCH</span></a>
+    </nav>
+  </header>
+
+  <!-- Hero Stratum Ribbon & Environmental HUD -->
+  <section class="hero-ribbon">
+    <div class="ribbon-cell">
+      <span class="label">STRATUM FOCUS</span>
+      <p>Continuous thermal cast, unfilled vein-cut Roman travertine, unreinforced pozzolanic gravity assemblies.</p>
+    </div>
+    <div class="ribbon-cell datum-mid">
+      <span class="label">CAD WIREFRAME RETICLE</span>
+      <p>Dynamic Vector Peeler calibrated at 1:50 scale. Hover or drag across renders to penetrate photographic surface strata.</p>
+    </div>
+    <div class="ribbon-cell align-right">
+      <div class="datum-controls">
+        <span class="mode-pill">VIEWPORT RATIO // 16:9 TELESCOPIC</span>
+        <div class="strata-index-counter">
+          <span class="index-accent" id="activeColNumber">01</span>
+          <span class="index-total">/ 03 MONOGRAPHS</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Tripartite Vertical Interactive Stage -->
+  <main class="tripartite-wrapper" id="tripartite-stage">
+    <div class="tripartite-container">
+      
+      <!-- Column 1 -->
+      <article class="tripartite-col active" data-index="01" data-elevation="+18.450" data-spec="C-40 POZZOLANA CONCRETE">
+        <div class="col-header-bar">
+          <div class="col-header-top">
+            <span class="col-index-num">MONOGRAPH 01</span>
+            <span class="col-registration-mark">+</span>
+            <span class="col-code">B-081-BSL</span>
+          </div>
+          <h2 class="col-title">Brutalism Retaining Core</h2>
+          <div class="col-meta-pills">
+            <span class="meta-tag">MASS POURED</span>
+            <span class="meta-tag">BASEL RHINE</span>
+            <span class="meta-tag spec-accent">EL +18.450</span>
+          </div>
+        </div>
+
+        <!-- Interactive CAD Peeling Viewport -->
+        <div class="cad-viewport" data-col="0">
+          <!-- Base Photo Render -->
+          <img 
+            src="https://images.unsplash.com/photo-1546414701-81cc6963c67f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTgxNjI1fDB8MXxzZWFyY2h8MXx8Y29uY3JldGUlMjBicnV0YWxpc218ZW58MHwwfHx8MTc5ODc0MTk2NHww&ixlib=rb-4.1.0&q=80&w=1080" 
+            alt="Concrete brutalism monolithic facade by Simone Hutsch" 
+            class="viewport-photo"
+            loading="eager"
+          />
+
+          <!-- Blueprint CAD Wireframe Layer Revealed via Mask -->
+          <div class="cad-mask-layer">
+            <svg class="cad-wireframe-svg" viewBox="0 0 800 1200" preserveAspectRatio="xMidYMid slice">
+              <defs>
+                <pattern id="cad-grid-1" width="40" height="40" patternUnits="userSpaceOnUse">
+                  <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#B85430" stroke-width="0.65" stroke-opacity="0.35"/>
+                </pattern>
+              </defs>
+              <rect width="100%" height="100%" fill="#161412" fill-opacity="0.96" />
+              <rect width="100%" height="100%" fill="url(#cad-grid-1)" />
+              
+              <!-- Vector Elevation Lines & Structural Grid -->
+              <g stroke="#B85430" stroke-width="1.2" fill="none" stroke-dasharray="6 4">
+                <line x1="60" y1="100" x2="740" y2="100" />
+                <line x1="60" y1="480" x2="740" y2="480" />
+                <line x1="60" y1="850" x2="740" y2="850" />
+                <line x1="200" y1="30" x2="200" y2="1170" />
+                <line x1="600" y1="30" x2="600" y2="1170" />
+              </g>
+              <g stroke="#F4F1EA" stroke-width="1.6" fill="none">
+                <polygon points="200,100 600,100 680,480 120,480" />
+                <polygon points="120,480 680,480 640,850 160,850" />
+                <polygon points="160,850 640,850 600,1120 200,1120" />
+                <line x1="200" y1="100" x2="640" y2="850" stroke="#B85430" stroke-width="1" stroke-opacity="0.6" stroke-dasharray="4 2" />
+                <line x1="600" y1="100" x2="160" y2="850" stroke="#B85430" stroke-width="1" stroke-opacity="0.6" stroke-dasharray="4 2" />
+              </g>
+              <!-- CAD Dimension Ticks & Annotations -->
+              <circle cx="200" cy="100" r="8" fill="none" stroke="#B85430" stroke-width="2" />
+              <circle cx="600" cy="100" r="8" fill="none" stroke="#B85430" stroke-width="2" />
+              <circle cx="400" cy="480" r="24" fill="none" stroke="#F4F1EA" stroke-width="1" stroke-dasharray="2 2" />
+              <text x="216" y="94" fill="#B85430" font-family="Space Grotesk" font-size="11" font-weight="600">NODE-01 // SHEAR PIN D-450</text>
+              <text x="216" y="474" fill="#B85430" font-family="Space Grotesk" font-size="11" font-weight="600">BEAM DATUM EL +18.450 M</text>
+              <text x="216" y="844" fill="#B85430" font-family="Space Grotesk" font-size="11" font-weight="600">LOAD-BEARING FLANGE // 800KN/M²</text>
+              <text x="420" y="484" fill="#F4F1EA" font-family="Space Grotesk" font-size="10">VOID RATIO: 18.4%</text>
+            </svg>
+          </div>
+
+          <!-- Dynamic Crosshair HUD -->
+          <div class="cad-crosshair-hud">
+            <div class="crosshair-axis x-axis"></div>
+            <div class="crosshair-axis y-axis"></div>
+            <div class="crosshair-reticle"></div>
+            <div class="crosshair-badge">
+              <div class="crosshair-badge-header">
+                <span class="crosshair-coord-label">CAD.PEEL // LIVE VECTOR</span>
+                <span class="hud-indicator-dot"></span>
+              </div>
+              <div class="crosshair-val"><span class="k">GRID X:</span> <span class="val-x">000.0</span> <span class="u">mm</span></div>
+              <div class="crosshair-val"><span class="k">GRID Y:</span> <span class="val-y">000.0</span> <span class="u">mm</span></div>
+              <div class="crosshair-val"><span class="k">AXIS:</span> <span>ST-01 [α 44°]</span></div>
+              <div class="crosshair-val"><span class="k">APERTURE:</span> <span class="val-rad">150mm</span></div>
+            </div>
+          </div>
+          
+          <div class="viewport-hint">
+            <span class="hint-bracket">[</span> MOVE CURSOR TO PEEL CAD WIREFRAME <span class="hint-bracket">]</span>
+          </div>
+        </div>
+
+        <!-- Pinned Architectural Bottom-Rail Datum -->
+        <div class="bottom-rail-datum">
+          <div class="datum-metric-row">
+            <div class="metric-group">
+              <span class="d-label">LAT/LONG</span>
+              <span class="d-val">47.5596° N, 7.5886° E</span>
+            </div>
+            <div class="metric-group">
+              <span class="d-label">DATUM LEVEL</span>
+              <span class="d-val">+18.450 m</span>
+            </div>
+            <div class="metric-group">
+              <span class="d-label">SURFACE VOLUME</span>
+              <span class="d-val">3,420 m³</span>
+            </div>
+          </div>
+          <p class="datum-description">
+            A monolithic volume cast from crushed site-excavated gravel and low-carbon pozzolanic matrix. Deep reveal cantilevers insulate the inner envelope against thermal bridging through purely geometric voiding.
+          </p>
+          <div class="datum-action-bar">
+            <span class="action-meta">STRUCTURAL DOC: REV-3 // EN-1992</span>
+            <a href="#manifesto" class="action-link">EXAMINE TECTONIC FOLIO &rarr;</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Column 2 -->
+      <article class="tripartite-col" data-index="02" data-elevation="+08.120" data-spec="TRAVERTINE CLASSICO TIVOLI">
+        <div class="col-header-bar">
+          <div class="col-header-top">
+            <span class="col-index-num">MONOGRAPH 02</span>
+            <span class="col-registration-mark">+</span>
+            <span class="col-code">T-094-TIV</span>
+          </div>
+          <h2 class="col-title">Peristyle Travertine Hall</h2>
+          <div class="col-meta-pills">
+            <span class="meta-tag">DRY ASHLAR</span>
+            <span class="meta-tag">TIVOLI BASIN</span>
+            <span class="meta-tag spec-accent">EL +08.120</span>
+          </div>
+        </div>
+
+        <div class="cad-viewport" data-col="1">
+          <img 
+            src="https://images.unsplash.com/photo-1763485956229-a5e1396f7d3a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTgxNjI1fDB8MXxzZWFyY2h8MXx8dHJhdmVydGluZSUyMGludGVyaW9yfGVufDB8MHx8fDE3OTg3NDE5NjV8MA&ixlib=rb-4.1.0&q=80&w=1080" 
+            alt="Travertine interior architectural colonnade by Peter Muniz" 
+            class="viewport-photo"
+            loading="lazy"
+          />
+
+          <div class="cad-mask-layer">
+            <svg class="cad-wireframe-svg" viewBox="0 0 800 1200" preserveAspectRatio="xMidYMid slice">
+              <defs>
+                <pattern id="cad-grid-2" width="36" height="36" patternUnits="userSpaceOnUse">
+                  <path d="M 36 0 L 0 0 0 36" fill="none" stroke="#B85430" stroke-width="0.65" stroke-opacity="0.35"/>
+                </pattern>
+              </defs>
+              <rect width="100%" height="100%" fill="#161412" fill-opacity="0.96" />
+              <rect width="100%" height="100%" fill="url(#cad-grid-2)" />
+              <g stroke="#B85430" stroke-width="1" stroke-dasharray="4 4" fill="none">
+                <line x1="80" y1="50" x2="80" y2="1150" />
+                <line x1="240" y1="50" x2="240" y2="1150" />
+                <line x1="400" y1="50" x2="400" y2="1150" />
+                <line x1="560" y1="50" x2="560" y2="1150" />
+                <line x1="720" y1="50" x2="720" y2="1150" />
+              </g>
+              <g stroke="#F4F1EA" stroke-width="1.6" fill="none">
+                <rect x="120" y="180" width="140" height="820" />
+                <rect x="330" y="180" width="140" height="820" />
+                <rect x="540" y="180" width="140" height="820" />
+                <ellipse cx="400" cy="180" rx="280" ry="80" />
+                <line x1="120" y1="1000" x2="680" y2="1000" stroke-width="3.5" stroke="#B85430" />
+              </g>
+              <circle cx="400" cy="600" r="50" fill="none" stroke="#B85430" stroke-width="1.4" stroke-dasharray="3 3"/>
+              <circle cx="400" cy="600" r="6" fill="#B85430" />
+              <text x="416" y="605" fill="#B85430" font-family="Space Grotesk" font-size="11" font-weight="600">OPTICAL COLONNADE AXIS</text>
+              <text x="130" y="162" fill="#F4F1EA" font-family="Space Grotesk" font-size="11" font-weight="600">TRAVERTINE ASHLAR 600×1200×180</text>
+              <text x="340" y="1025" fill="#B85430" font-family="Space Grotesk" font-size="11">CONTINUOUS BASAL PLINTH</text>
+            </svg>
+          </div>
+
+          <div class="cad-crosshair-hud">
+            <div class="crosshair-axis x-axis"></div>
+            <div class="crosshair-axis y-axis"></div>
+            <div class="crosshair-reticle"></div>
+            <div class="crosshair-badge">
+              <div class="crosshair-badge-header">
+                <span class="crosshair-coord-label">CAD.PEEL // LIVE VECTOR</span>
+                <span class="hud-indicator-dot"></span>
+              </div>
+              <div class="crosshair-val"><span class="k">GRID X:</span> <span class="val-x">000.0</span> <span class="u">mm</span></div>
+              <div class="crosshair-val"><span class="k">GRID Y:</span> <span class="val-y">000.0</span> <span class="u">mm</span></div>
+              <div class="crosshair-val"><span class="k">AXIS:</span> <span>TV-02 [ROT 0.0°]</span></div>
+              <div class="crosshair-val"><span class="k">APERTURE:</span> <span class="val-rad">150mm</span></div>
+            </div>
+          </div>
+          
+          <div class="viewport-hint">
+            <span class="hint-bracket">[</span> MOVE CURSOR TO PEEL CAD WIREFRAME <span class="hint-bracket">]</span>
+          </div>
+        </div>
+
+        <div class="bottom-rail-datum">
+          <div class="datum-metric-row">
+            <div class="metric-group">
+              <span class="d-label">LAT/LONG</span>
+              <span class="d-val">41.9631° N, 12.7989° E</span>
+            </div>
+            <div class="metric-group">
+              <span class="d-label">DATUM LEVEL</span>
+              <span class="d-val">+08.120 m</span>
+            </div>
+            <div class="metric-group">
+              <span class="d-label">SURFACE VOLUME</span>
+              <span class="d-val">1,880 m³</span>
+            </div>
+          </div>
+          <p class="datum-description">
+            Unfilled vein-cut Roman travertine slabs assembled without chemical adhesives along dry horizontal gravity interfaces. Porous natural fissures disperse raking solar illumination directly into the hypostyle chambers.
+          </p>
+          <div class="datum-action-bar">
+            <span class="action-meta">STRUCTURAL DOC: REV-8 // LITHIC JOINERY</span>
+            <a href="#manifesto" class="action-link">EXAMINE TECTONIC FOLIO &rarr;</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Column 3 -->
+      <article class="tripartite-col" data-index="03" data-elevation="+02.600" data-spec="ANODIZED STEEL &amp; RAMMED EARTH">
+        <div class="col-header-bar">
+          <div class="col-header-top">
+            <span class="col-index-num">MONOGRAPH 03</span>
+            <span class="col-registration-mark">+</span>
+            <span class="col-code">P-102-ENG</span>
+          </div>
+          <h2 class="col-title">Alpine Pavilion Glade</h2>
+          <div class="col-meta-pills">
+            <span class="meta-tag">CANTILEVER</span>
+            <span class="meta-tag">ENGADINE SLATE</span>
+            <span class="meta-tag spec-accent">EL +02.600</span>
+          </div>
+        </div>
+
+        <div class="cad-viewport" data-col="2">
+          <img 
+            src="https://images.unsplash.com/photo-1781448009979-418f192d1d58?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTgxNjI1fDB8MXxzZWFyY2h8MXx8bWluaW1hbGlzdCUyMHBhdmlsaW9ufGVufDB8MHx8fDE3OTg3NDE5NjV8MA&ixlib=rb-4.1.0&q=80&w=1080" 
+            alt="Minimalist pavilion architecture by Aurora Song" 
+            class="viewport-photo"
+            loading="lazy"
+          />
+
+          <div class="cad-mask-layer">
+            <svg class="cad-wireframe-svg" viewBox="0 0 800 1200" preserveAspectRatio="xMidYMid slice">
+              <defs>
+                <pattern id="cad-grid-3" width="50" height="50" patternUnits="userSpaceOnUse">
+                  <path d="M 50 0 L 0 0 0 50" fill="none" stroke="#B85430" stroke-width="0.65" stroke-opacity="0.35"/>
+                </pattern>
+              </defs>
+              <rect width="100%" height="100%" fill="#161412" fill-opacity="0.96" />
+              <rect width="100%" height="100%" fill="url(#cad-grid-3)" />
+              <g stroke="#F4F1EA" stroke-width="1.6" fill="none">
+                <line x1="80" y1="350" x2="720" y2="350" stroke-width="3.5" stroke="#B85430" />
+                <line x1="150" y1="350" x2="150" y2="920" stroke-width="2.2" />
+                <line x1="650" y1="350" x2="650" y2="920" stroke-width="2.2" />
+                <line x1="80" y1="920" x2="720" y2="920" stroke-width="1.2" stroke-dasharray="6 4" />
+                <polygon points="60,350 740,350 690,300 110,300" fill="none" stroke="#F4F1EA" stroke-width="1.4" />
+                <circle cx="400" cy="350" r="160" stroke="#B85430" stroke-dasharray="3 3" stroke-width="1.2" />
+              </g>
+              <circle cx="400" cy="350" r="8" fill="#B85430" />
+              <text x="165" y="332" fill="#B85430" font-family="Space Grotesk" font-size="11" font-weight="600">ROOF CANTILEVER // 4.8M TECTONIC OVERHANG</text>
+              <text x="165" y="896" fill="#F4F1EA" font-family="Space Grotesk" font-size="11" font-weight="600">NEGATIVE BEDROCK GRADE // -0.400 M</text>
+              <text x="420" y="365" fill="#F4F1EA" font-family="Space Grotesk" font-size="10">MOMENT HYSTERESIS: 0.04</text>
+            </svg>
+          </div>
+
+          <div class="cad-crosshair-hud">
+            <div class="crosshair-axis x-axis"></div>
+            <div class="crosshair-axis y-axis"></div>
+            <div class="crosshair-reticle"></div>
+            <div class="crosshair-badge">
+              <div class="crosshair-badge-header">
+                <span class="crosshair-coord-label">CAD.PEEL // LIVE VECTOR</span>
+                <span class="hud-indicator-dot"></span>
+              </div>
+              <div class="crosshair-val"><span class="k">GRID X:</span> <span class="val-x">000.0</span> <span class="u">mm</span></div>
+              <div class="crosshair-val"><span class="k">GRID Y:</span> <span class="val-y">000.0</span> <span class="u">mm</span></div>
+              <div class="crosshair-val"><span class="k">AXIS:</span> <span>PAV-03 [SEC A-A]</span></div>
+              <div class="crosshair-val"><span class="k">APERTURE:</span> <span class="val-rad">150mm</span></div>
+            </div>
+          </div>
+          
+          <div class="viewport-hint">
+            <span class="hint-bracket">[</span> MOVE CURSOR TO PEEL CAD WIREFRAME <span class="hint-bracket">]</span>
+          </div>
+        </div>
+
+        <div class="bottom-rail-datum">
+          <div class="datum-metric-row">
+            <div class="metric-group">
+              <span class="d-label">LAT/LONG</span>
+              <span class="d-val">46.4983° N, 9.8396° E</span>
+            </div>
+            <div class="metric-group">
+              <span class="d-label">DATUM LEVEL</span>
+              <span class="d-val">+02.600 m</span>
+            </div>
+            <div class="metric-group">
+              <span class="d-label">SURFACE VOLUME</span>
+              <span class="d-val">740 m³</span>
+            </div>
+          </div>
+          <p class="datum-description">
+            A suspended timber-steel diaphragm cantilevered above compacted Alpine slate bedrock. Designed to store thermal inertia during sub-zero winters via high-density compacted volcanic earthen walls.
+          </p>
+          <div class="datum-action-bar">
+            <span class="action-meta">STRUCTURAL DOC: REV-1 // SNIP II-7</span>
+            <a href="#manifesto" class="action-link">EXAMINE TECTONIC FOLIO &rarr;</a>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </main>
+
+  <!-- Materiality Strata Specimen Strip with Interactive Density Readout -->
+  <section class="strata-section" id="strata-section">
+    <div class="section-head-wrapper">
+      <div class="section-head">
+        <span class="sec-num">SECTION 02 // PETROLOGY</span>
+        <h3 class="sec-title">Material Strata &amp; Extraction Logs</h3>
+        <p class="sec-desc">Geological strata calibrated for multi-century lifespans without synthetic membranes, coatings, or toxic sealants.</p>
+      </div>
+      <div class="strata-legend">
+        <span class="legend-item"><span class="legend-swatch travertino"></span>UNFILLED TRAVERTINE</span>
+        <span class="legend-item"><span class="legend-swatch pozzolana"></span>HYDRAULIC POZZOLANA</span>
+        <span class="legend-item"><span class="legend-swatch bronze"></span>SINTERED BRONZE</span>
+      </div>
+    </div>
+
+    <div class="strata-grid">
+      <div class="strata-card" data-density="2.42" data-compression="72 MPa">
+        <div class="card-tech-header">
+          <span class="spec-num">SPE-01 // TIVOLI</span>
+          <span class="quarry-tag">ACTIVE STRATUM</span>
+        </div>
+        <h4>Roman Travertine Classico</h4>
+        <div class="spec-meta">Quarry: Barco Basin, Tivoli &bull; Vein Cut Unfilled &bull; Porosity 6.8%</div>
+        <p class="spec-body">
+          Sawn parallel to primary sedimentation planes. Honeycomb cavitation is preserved intentionally to encourage micro-climatic moss stabilization and gradual thermal buffering.
+        </p>
+        <div class="card-footer-metrics">
+          <div class="foot-metric">
+            <span class="m-key">SPECIFIC MASS</span>
+            <span class="m-val">2.42 t/m³</span>
+          </div>
+          <div class="foot-metric">
+            <span class="m-key">COMPRESSIVE</span>
+            <span class="m-val">72 MPa</span>
+          </div>
+          <div class="foot-metric">
+            <span class="m-key">THERMAL INERTIA</span>
+            <span class="m-val">λ 1.6 W/mK</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="strata-card" data-density="2.38" data-compression="65 MPa">
+        <div class="card-tech-header">
+          <span class="spec-num">SPE-02 // CAMPANIA</span>
+          <span class="quarry-tag">REACTIVE CAST</span>
+        </div>
+        <h4>Pozzolanic Monolith</h4>
+        <div class="spec-meta">Volcanic Ash Binder &bull; Aggregates 32mm &bull; Carbon Sink -18%</div>
+        <p class="spec-body">
+          Hydraulic lime blended with vitrified volcanic ejecta. In the presence of moisture, persistent autogenous self-healing seals fissures up to 0.4mm through continuous crystallization.
+        </p>
+        <div class="card-footer-metrics">
+          <div class="foot-metric">
+            <span class="m-key">SPECIFIC MASS</span>
+            <span class="m-val">2.38 t/m³</span>
+          </div>
+          <div class="foot-metric">
+            <span class="m-key">COMPRESSIVE</span>
+            <span class="m-val">65 MPa</span>
+          </div>
+          <div class="foot-metric">
+            <span class="m-key">THERMAL INERTIA</span>
+            <span class="m-val">λ 1.4 W/mK</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="strata-card" data-density="8.80" data-compression="280 MPa">
+        <div class="card-tech-header">
+          <span class="spec-num">SPE-03 // HEAVY FORGE</span>
+          <span class="quarry-tag">UNLACQUERED</span>
+        </div>
+        <h4>Burnished Raw Bronze</h4>
+        <div class="spec-meta">Alloy CuSn8 &bull; Hand-Sintered Hot Wax &bull; Zero Varnish</div>
+        <p class="spec-body">
+          Heavy architectural profiles waterjet cut from cold-rolled billets. Designed to accumulate human hand patination along entry thresholds over successive generations.
+        </p>
+        <div class="card-footer-metrics">
+          <div class="foot-metric">
+            <span class="m-key">SPECIFIC MASS</span>
+            <span class="m-val">8.80 t/m³</span>
+          </div>
+          <div class="foot-metric">
+            <span class="m-key">COMPRESSIVE</span>
+            <span class="m-val">280 MPa</span>
+          </div>
+          <div class="foot-metric">
+            <span class="m-key">THERMAL INERTIA</span>
+            <span class="m-val">λ 64 W/mK</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Studio Doctrine & Spatial Manifesto -->
+  <section class="manifesto-section" id="manifesto">
+    <div class="manifesto-container">
+      <div class="doctrine-stamp">
+        <span class="stamp-border">CANON 04 // TECTONIC WEIGHT</span>
+      </div>
+      <blockquote class="manifesto-quote">
+        &ldquo;Architecture begins not with aesthetic indulgence, but with the irreversible gravitational choice to displace bedrock. We sculpt silence against ephemeral noise.&rdquo;
+      </blockquote>
+      <div class="manifesto-grid">
+        <div class="doctrine-col">
+          <span class="doctrine-num">§ 01</span>
+          <h5>Gravitational Integrity</h5>
+          <p>Every joint is held by its own deadweight. Mortar is secondary; geometry and friction remain the paramount structural guarantees.</p>
+        </div>
+        <div class="doctrine-col">
+          <span class="doctrine-num">§ 02</span>
+          <h5>Geological Provenance</h5>
+          <p>We specify quarried stone within 300km of coordinates whenever feasible, respecting the mineral ancestry of the surrounding landscape.</p>
+        </div>
+        <div class="doctrine-col">
+          <span class="doctrine-num">§ 03</span>
+          <h5>Thermal Envelope by Mass</h5>
+          <p>No multi-layer synthetic wall assemblies. Heavy thermal mass creates cyclical phase shifts that regulate internal climates naturally.</p>
+        </div>
+      </div>
+      <div class="manifesto-byline">
+        <span class="founder-name">H. V. Keller &amp; S. Mori</span>
+        <span class="founder-role">Principal Partners, TALWEG Zurich / Kyoto / Tivoli</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Bottom Footer Rail -->
+  <footer class="site-footer" id="contact">
+    <div class="footer-col">
+      <span class="footer-label">BASEL ATELIER</span>
+      <p>St. Alban-Vorstadt 78<br>CH-4052 Basel, Switzerland<br><a href="mailto:basel@talweg-arch.ch" class="footer-link">basel@talweg-arch.ch</a></p>
+    </div>
+    <div class="footer-col">
+      <span class="footer-label">KYOTO WORKSHOP</span>
+      <p>Kamigyo Ward, 214<br>Kyoto 602-0898, Japan<br><a href="mailto:kyoto@talweg-arch.ch" class="footer-link">kyoto@talweg-arch.ch</a></p>
+    </div>
+    <div class="footer-col">
+      <span class="footer-label">SPECIFICATION ARCHIVE</span>
+      <p>Vector CAD packages (.DXF, .IFC 4.3), structural finite element analyses, and specimen compression logs released upon registered request.</p>
+    </div>
+    <div class="footer-col footer-col-right">
+      <span class="footer-label">CHRONO / SYSTEM</span>
+      <div class="footer-status-pill">
+        <span class="status-dot"></span>
+        <span>MONOLITHIC ATLAS &copy; 2025</span>
+      </div>
+      <span class="engine-signature">TALWEG ENGINE REV. 4.8.2 // SWISS TECTONICS</span>
+    </div>
+  </footer>
+
+  <!-- Creative Brief Effect Info Floating Badge -->
+  <aside class="effect-info-badge" id="effectBadge" aria-label="Creative Brief Specification">
+    <button class="effect-badge-toggle" id="badgeToggle" aria-expanded="false">
+      <span class="badge-icon">&sect;</span>
+      <span class="badge-toggle-label">Effect Info: CAD Peel</span>
+      <span class="badge-caret">&plus;</span>
+    </button>
+    <div class="effect-badge-drawer" id="badgeDrawer">
+      <div class="badge-drawer-header">
+        <span class="badge-brief-tag">SIGNATURE EFFECT // BRIEF</span>
+      </div>
+      <div class="badge-drawer-body">
+        <div class="badge-field">
+          <span class="field-title">Signature Effect:</span>
+          <p class="field-text">Interactive blueprint CAD crosshair peel</p>
+        </div>
+        <div class="badge-field">
+          <span class="field-title">Effect Summary:</span>
+          <p class="field-text">Hovering over photographic renders reveals an underlying vector CAD wireframe via an interactive SVG mask that tracks cursor velocity. A lightweight custom crosshair dynamically projects live X/Y structural coordinates along the grid axes.</p>
+        </div>
+        <div class="badge-field-footer">
+          <span>Aesthetic: Warm Travertine Monolithic</span>
+        </div>
+      </div>
+    </div>
+  </aside>
+</body>
+</html>
