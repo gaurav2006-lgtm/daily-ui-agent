@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DISTIK // INDUSTRIAL ACID NEO-BRUTALISM [DROP_004]</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;600;700&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Unbounded:wght@400;600;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body data-mode="flir">
+  <div class="cursor-tracker" id="cursorTracker" aria-hidden="true">
+    <div class="cursor-coords" id="cursorCoords">00.00 // 00.00</div>
+  </div>
+  <div class="noise-overlay" aria-hidden="true"></div>
+  <div class="crt-scanlines" aria-hidden="true"></div>
+
+  <!-- TOP BRUTALIST HUD BAR -->
+  <header class="hud-header">
+    <div class="hud-left">
+      <a href="#" class="brand-mark">DISTIK<span class="accent-block">■</span></a>
+      <div class="sys-id-group">
+        <span class="sys-id">SYS_REV.04</span>
+        <span class="sys-status"><span class="live-blink"></span>FLIR: ONLINE</span>
+      </div>
+    </div>
+    <div class="hud-center">
+      <div class="marquee-track">
+        <span class="marquee-content">INFRARED THERMAL MEMBRANES — TACTICAL BALLISTIC NYLON — ASYMMETRICAL CUTS — SPEC 904-B — REINFORCED STITCHING // </span>
+        <span class="marquee-content">INFRARED THERMAL MEMBRANES — TACTICAL BALLISTIC NYLON — ASYMMETRICAL CUTS — SPEC 904-B — REINFORCED STITCHING // </span>
+      </div>
+    </div>
+    <div class="hud-right">
+      <div class="audio-toggle-wrapper">
+        <button class="hud-audio-btn" id="audioToggle" aria-label="Toggle Audio Feedback">AUDIO [OFF]</button>
+      </div>
+      <span class="clock-readout" id="hudClock">00:00:00 UTC</span>
+      <button class="hud-cart-btn" id="cartBtn" aria-label="Open Cart Manifest">MANIFEST [<span id="cartCounter">0</span>]</button>
+    </div>
+  </header>
+
+  <!-- MAIN DIAGONAL SPLIT SHELL -->
+  <main class="main-viewport">
+    <!-- DECONSTRUCTED SPEC RAIL (LEFT ANCHOR) -->
+    <aside class="garment-spec-rail">
+      <div class="spec-rail-header">
+        <div class="status-beacon"></div>
+        <span>SPEC_TELEMETRY</span>
+      </div>
+      
+      <div class="sensor-dial-box">
+        <div class="dial-label">FLUX INTEGRITY</div>
+        <div class="dial-meter"><div class="dial-fill" id="dialFill"></div></div>
+        <div class="dial-readout"><span id="dialNum">98.4</span>% EFF</div>
+      </div>
+
+      <div class="spec-block">
+        <label>MEMBRANE MATRIX</label>
+        <p class="spec-val">480GSM DWR PTFE</p>
+        <span class="spec-sub">DUAL-CORE LAMINATE</span>
+      </div>
+      
+      <div class="spec-block">
+        <label>THERMAL PROFILE</label>
+        <p class="spec-val highlight" id="telemetryTemp">-25°C / +48°C</p>
+        <span class="spec-sub">HEAT FLUX REGULATED</span>
+      </div>
+      
+      <div class="spec-block">
+        <label>VECTOR LOAD</label>
+        <p class="spec-val">12.8 kN / m²</p>
+        <span class="spec-sub">TENSILE REINFORCED</span>
+      </div>
+
+      <div class="vector-graph-box">
+        <canvas id="waveGraph" width="86" height="38"></canvas>
+        <span class="graph-caption">RAD_SPECTRUM_OSC</span>
+      </div>
+
+      <div class="spec-barcode-holder">
+        <svg class="barcode-svg" viewBox="0 0 100 240" preserveAspectRatio="none">
+          <rect x="4" y="0" width="3" height="240" fill="currentColor"/>
+          <rect x="11" y="0" width="7" height="240" fill="currentColor"/>
+          <rect x="22" y="0" width="3" height="240" fill="currentColor"/>
+          <rect x="29" y="0" width="9" height="240" fill="currentColor"/>
+          <rect x="44" y="0" width="4" height="240" fill="currentColor"/>
+          <rect x="52" y="0" width="12" height="240" fill="currentColor"/>
+          <rect x="68" y="0" width="3" height="240" fill="currentColor"/>
+          <rect x="75" y="0" width="8" height="240" fill="currentColor"/>
+          <rect x="88" y="0" width="6" height="240" fill="currentColor"/>
+        </svg>
+        <span class="barcode-caption">DS-TK-992014-X</span>
+      </div>
+      
+      <div class="spec-rail-footer">
+        <span>LAT: 52.5200° N</span>
+        <span>LON: 13.4050° E</span>
+      </div>
+    </aside>
+
+    <!-- ASYMMETRICAL CONTENT CANVAS -->
+    <section class="hero-stage">
+      <div class="diagonal-cut-layer" aria-hidden="true"></div>
+      <div class="hazard-stripe-top" aria-hidden="true"></div>
+      
+      <!-- VELOCITY TRACKS (OPPOSING VELOCITIES) -->
+      <div class="velocity-carrier" aria-hidden="true">
+        <div class="velocity-track track-north" id="trackNorth">
+          <span>TACTICAL LOADOUT</span>
+          <span class="acid-text">// CHROMATIC ANOMALY</span>
+          <span>ARMORED WEAVE</span>
+          <span class="acid-text">// ACID PROTOCOL</span>
+          <span>RADIAL DISPLACEMENT</span>
+        </div>
+        <div class="velocity-track track-south" id="trackSouth">
+          <span>INFRARED SPECTRUM</span>
+          <span class="acid-text">// DECONSTRUCTED RIG</span>
+          <span>ANTI-RAD SILHOUETTE</span>
+          <span class="acid-text">// NEO-BRUTALISM</span>
+          <span>MODULAR CHASSIS</span>
+        </div>
+      </div>
+
+      <div class="hero-content-cluster">
+        <div class="hero-headline-wrapper">
+          <div class="kicker-tag-row">
+            <span class="kicker-tag">DROP 004 // THERMAL SURVEILLANCE RESISTANCE</span>
+            <span class="stamp-pill">MIL-SPEC 810-H</span>
+          </div>
+          
+          <h1 class="glitch-title" data-text="ANTI-THERMAL STREETWEAR KINETICS">
+            <span class="title-row row-1">ANTI-THERMAL</span>
+            <span class="title-row row-2">
+              <span class="italic-acid">STREETWEAR</span>
+              <span class="raw-badge">MK.IV</span>
+            </span>
+            <span class="title-row row-3 indent-title">KINETICS</span>
+          </h1>
+          
+          <p class="hero-description">
+            Formulated for high-density metropolitan surveillance perimeters. Micro-baffle insulation paired with thermal radiant deflection shields that scramble false-color infrared optical arrays and drone lidar scans.
+          </p>
+          
+          <div class="cta-row">
+            <a href="#lookbook" class="btn-primary btn-tactical">
+              <span class="btn-bracket">[</span>
+              <span class="btn-text">DEPLOY ARSENAL</span>
+              <span class="btn-bracket">]</span>
+            </a>
+            <button class="btn-secondary" id="calibrateBtn">
+              <span>RUN FLIR CALIBRATION</span>
+            </button>
+            <span class="serial-pill">DS-ARCHIVE // #88029</span>
+          </div>
+        </div>
+
+        <!-- QUICK HERO METRICS CARD -->
+        <div class="hero-telemetry-badge">
+          <div class="htb-header">
+            <span class="htb-title">ACTIVE RADAR CROSS-SECTION</span>
+            <span class="htb-status">DEFLECTING</span>
+          </div>
+          <div class="htb-grid">
+            <div class="htb-cell">
+              <label>IR EMISSION</label>
+              <span class="htb-val highlight">&lt; 0.08 W/m²</span>
+            </div>
+            <div class="htb-cell">
+              <label>STATIC SHEAR</label>
+              <span class="htb-val">94.2%</span>
+            </div>
+            <div class="htb-cell">
+              <label>CHASSIS WEIGHT</label>
+              <span class="htb-val">1,240g</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- INTERACTIVE THERMAL LOOKBOOK SECTION -->
+  <section class="lookbook-section" id="lookbook">
+    <div class="section-header-bar">
+      <div class="sh-left">
+        <div class="badge-box-group">
+          <span class="badge-box">SECTION // 02</span>
+          <span class="badge-box sub">CATALOG_SYS</span>
+        </div>
+        <h2>THERMAL SPECTRUM CATALOG</h2>
+      </div>
+      <div class="sh-right">
+        <div class="shader-mode-switch" role="group" aria-label="Shader Filter Selection">
+          <button class="mode-btn active" data-shader="flir">FLIR HEAT</button>
+          <button class="mode-btn" data-shader="night">NVG PHOSPHOR</button>
+          <button class="mode-btn" data-shader="mono">STATIC MONO</button>
+        </div>
+        <div class="live-indicator">
+          <span class="pulse-dot"></span>
+          <span class="indicator-text">SHADER: <strong id="activeShaderLabel">FRAGMENT_IR_PEEL</strong></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- WEBGL CANVAS OVERLAY FOR THERMAL REACTION -->
+    <div class="thermal-stage-container">
+      <canvas id="thermalCanvas" class="thermal-gl-canvas" aria-hidden="true"></canvas>
+      
+      <!-- CROSSHAIR FLOATING HUD -->
+      <div class="thermal-hud-readout" id="thermalHud">
+        <div class="hud-scan-line"></div>
+        <div class="hud-val-top">TARGET LOCKED</div>
+        <div class="hud-val-temp" id="hudTempDisplay">37.0°C</div>
+        <div class="hud-val-coords" id="hudCoordDisplay">LOC [0, 0]</div>
+      </div>
+
+      <div class="garment-grid">
+        <!-- ITEM 01 -->
+        <article class="garment-card" data-index="0" data-sku="DSTK-TX01" data-temp="48.2" data-price="640">
+          <div class="card-top-rail">
+            <div class="card-sku-badge">
+              <span class="sku-label">CODE</span>
+              <span class="sku-code">DSTK-TX01</span>
+            </div>
+            <span class="thermal-readout">HEAT: <strong class="temp-num">48.2°C</strong></span>
+          </div>
+          
+          <div class="card-media-wrapper">
+            <div class="sensor-scan-bar" aria-hidden="true"></div>
+            <img 
+              src="https://images.unsplash.com/photo-1644382992920-f3961043c9a5?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTgxNjI1fDB8MXxzZWFyY2h8MXx8dGFjdGljYWwlMjBvdXRlcndlYXJ8ZW58MHwwfHx8MTc5ODc4NjUxOXww&ixlib=rb-4.1.0&q=80&w=1080"
+              alt="Tactical Outerwear by Maxim Potkin" 
+              class="garment-img"
+              crossorigin="anonymous"
+              loading="lazy"
+            />
+            <div class="thermal-css-shim"></div>
+            <div class="card-tactical-reticle">
+              <div class="reticle-center"></div>
+              <div class="reticle-brackets"></div>
+            </div>
+            <div class="crosshair-grid">
+              <span class="ch-tl">┌ 01</span>
+              <span class="ch-tr">┐ REF</span>
+              <span class="ch-bl">└ FLIR</span>
+              <span class="ch-br">┘ CAL</span>
+            </div>
+            <div class="hover-instruction">HOVER TO ENGAGE THERMAL PEEL</div>
+          </div>
+          
+          <div class="card-info">
+            <div class="scatter-text-wrapper">
+              <div class="card-title-row">
+                <h3 class="garment-title">V-01 SUB-ZERO SHELL</h3>
+                <span class="class-tag">LEVEL 4</span>
+              </div>
+              <span class="scatter-coord">[X: 382.04 // Y: 119.82]</span>
+            </div>
+            <p class="garment-desc">Articulated heavy ripstop storm coat with dual magnetic seal storm collar and perimeter radiation baffles.</p>
+            <div class="card-specs-row">
+              <span class="spec-pill">10,000mm DRY</span>
+              <span class="spec-pill">PTFE SHIELD</span>
+              <span class="spec-pill">IR REFLECTIVE</span>
+            </div>
+            <div class="card-footer-strip">
+              <div class="price-block">
+                <span class="price-label">MINT VAL</span>
+                <span class="price-tag">$640.00</span>
+              </div>
+              <button class="acquire-btn" data-item="V-01 SUB-ZERO SHELL" data-price="640">
+                <span class="btn-txt">COMMANDEER</span>
+                <span class="btn-arrow">→</span>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- ITEM 02 -->
+        <article class="garment-card" data-index="1" data-sku="DSTK-CP02" data-temp="36.7" data-price="490">
+          <div class="card-top-rail">
+            <div class="card-sku-badge">
+              <span class="sku-label">CODE</span>
+              <span class="sku-code">DSTK-CP02</span>
+            </div>
+            <span class="thermal-readout">HEAT: <strong class="temp-num">36.7°C</strong></span>
+          </div>
+          
+          <div class="card-media-wrapper">
+            <div class="sensor-scan-bar" aria-hidden="true"></div>
+            <img 
+              src="https://images.unsplash.com/photo-1568225003887-a77d64cd1306?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTgxNjI1fDB8MXxzZWFyY2h8MXx8Y3liZXJwdW5rJTIwc3RyZWV0d2VhcnxlbnwwfDB8fHwxNzk4Nzg2NTE5fDA&ixlib=rb-4.1.0&q=80&w=1080"
+              alt="Cyberpunk Streetwear by Olga Bast"
+              class="garment-img"
+              crossorigin="anonymous"
+              loading="lazy"
+            />
+            <div class="thermal-css-shim"></div>
+            <div class="card-tactical-reticle">
+              <div class="reticle-center"></div>
+              <div class="reticle-brackets"></div>
+            </div>
+            <div class="crosshair-grid">
+              <span class="ch-tl">┌ 02</span>
+              <span class="ch-tr">┐ REF</span>
+              <span class="ch-bl">└ FLIR</span>
+              <span class="ch-br">┘ CAL</span>
+            </div>
+            <div class="hover-instruction">HOVER TO ENGAGE THERMAL PEEL</div>
+          </div>
+          
+          <div class="card-info">
+            <div class="scatter-text-wrapper">
+              <div class="card-title-row">
+                <h3 class="garment-title">CIPHER MODULAR VEST</h3>
+                <span class="class-tag">LEVEL 3</span>
+              </div>
+              <span class="scatter-coord">[X: 741.51 // Y: 409.11]</span>
+            </div>
+            <p class="garment-desc">Electromagnetic dampening grid harness with modular Molle-spec battery pack dockings and chest rig.</p>
+            <div class="card-specs-row">
+              <span class="spec-pill">MOLLE SYSTEM</span>
+              <span class="spec-pill">FARADAY CELL</span>
+              <span class="spec-pill">KEVLAR-600</span>
+            </div>
+            <div class="card-footer-strip">
+              <div class="price-block">
+                <span class="price-label">MINT VAL</span>
+                <span class="price-tag">$490.00</span>
+              </div>
+              <button class="acquire-btn" data-item="CIPHER MODULAR VEST" data-price="490">
+                <span class="btn-txt">COMMANDEER</span>
+                <span class="btn-arrow">→</span>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- ITEM 03 -->
+        <article class="garment-card" data-index="2" data-sku="DSTK-MN03" data-temp="52.1" data-price="720">
+          <div class="card-top-rail">
+            <div class="card-sku-badge">
+              <span class="sku-label">CODE</span>
+              <span class="sku-code">DSTK-MN03</span>
+            </div>
+            <span class="thermal-readout">HEAT: <strong class="temp-num">52.1°C</strong></span>
+          </div>
+          
+          <div class="card-media-wrapper">
+            <div class="sensor-scan-bar" aria-hidden="true"></div>
+            <img 
+              src="https://images.unsplash.com/photo-1546414701-81cc6963c67f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTgxNjI1fDB8MXxzZWFyY2h8MXx8Y29uY3JldGUlMjBtb2RlbHxlbnwwfDB8fHwxNzk4Nzg2NTIwfDA&ixlib=rb-4.1.0&q=80&w=1080"
+              alt="Concrete Model by Simone Hutsch"
+              class="garment-img"
+              crossorigin="anonymous"
+              loading="lazy"
+            />
+            <div class="thermal-css-shim"></div>
+            <div class="card-tactical-reticle">
+              <div class="reticle-center"></div>
+              <div class="reticle-brackets"></div>
+            </div>
+            <div class="crosshair-grid">
+              <span class="ch-tl">┌ 03</span>
+              <span class="ch-tr">┐ REF</span>
+              <span class="ch-bl">└ FLIR</span>
+              <span class="ch-br">┘ CAL</span>
+            </div>
+            <div class="hover-instruction">HOVER TO ENGAGE THERMAL PEEL</div>
+          </div>
+          
+          <div class="card-info">
+            <div class="scatter-text-wrapper">
+              <div class="card-title-row">
+                <h3 class="garment-title">MONOLITH COWL PARKA</h3>
+                <span class="class-tag">LEVEL 5</span>
+              </div>
+              <span class="scatter-coord">[X: 991.18 // Y: 820.47]</span>
+            </div>
+            <p class="garment-desc">Structured brutalist geometry forged from mineral-tinted carbon weave with foldaway ballistic collar frame.</p>
+            <div class="card-specs-row">
+              <span class="spec-pill">CARBON WEAVE</span>
+              <span class="spec-pill">BLIND HOOD</span>
+              <span class="spec-pill">CERAMIC COAT</span>
+            </div>
+            <div class="card-footer-strip">
+              <div class="price-block">
+                <span class="price-label">MINT VAL</span>
+                <span class="price-tag">$720.00</span>
+              </div>
+              <button class="acquire-btn" data-item="MONOLITH COWL PARKA" data-price="720">
+                <span class="btn-txt">COMMANDEER</span>
+                <span class="btn-arrow">→</span>
+              </button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- DECONSTRUCTED SPEC MANIFEST -->
+  <section class="manifest-section">
+    <div class="manifest-table-header">
+      <div class="mth-left">
+        <span class="mth-badge">AUDIT MATRIX</span>
+        <h3>FABRIC HARDWARE AUDIT [ISO-9004-C]</h3>
+      </div>
+      <div class="mth-right">
+        <span class="mth-hash">BARCODE STAMP: DS-TK-29471</span>
+        <span class="mth-sub">NON-DISCLOSURE ENFORCED</span>
+      </div>
+    </div>
+    
+    <div class="manifest-grid">
+      <div class="manifest-cell">
+        <div class="manifest-cell-top">
+          <span class="cell-idx">01</span>
+          <span class="cell-tag">STRUCTURAL</span>
+        </div>
+        <h4>CORDURA® SPECTRA NYLON</h4>
+        <p>1500D Ballistic weave woven at 45° shear deflection angles for rapid thermal dispersement and unyielding puncture resistance against metallic shrapnel.</p>
+        <div class="cell-foot">TENSILE: 2,400 N // ASTM D5034</div>
+      </div>
+      
+      <div class="manifest-cell">
+        <div class="manifest-cell-top">
+          <span class="cell-idx">02</span>
+          <span class="cell-tag">HARDWARE</span>
+        </div>
+        <h4>FIDLOCK® V-BUCKLE HARDWARE</h4>
+        <p>Direct mechanical magnetic latching engineered to hold 180kg structural pull force under high-g exertion while offering instantaneous one-handed release.</p>
+        <div class="cell-foot">LOAD: 1.76 kN // MIL-STD-810G</div>
+      </div>
+      
+      <div class="manifest-cell">
+        <div class="manifest-cell-top">
+          <span class="cell-idx">03</span>
+          <span class="cell-tag">OPTICAL DEFLECTION</span>
+        </div>
+        <h4>IR HEAT REFLECTIVE PIGMENT</h4>
+        <p>Acid-lime fluoro coating infused with titanium micro-platelets that bounce infrared frequency imaging, generating deceptive cool signatures on sensor passes.</p>
+        <div class="cell-foot">BAND: 750nm - 14μm REFLECTION</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="hud-footer">
+    <div class="footer-main">
+      <div class="footer-col branding-col">
+        <span class="f-logo">DISTIK<span class="f-accent-dot">■</span></span>
+        <p>Tactical neo-brutalist outerwear designed for autonomous movement in hostile surveillance atmospheres. Built in limited production runs with certified material certificates.</p>
+        <div class="sys-badge-line">
+          <span class="sys-tag">SECURED_COMMS</span>
+          <span class="sys-tag">FLIR_V2</span>
+        </div>
+      </div>
+      <div class="footer-col">
+        <label>SYSTEM LOGS</label>
+        <ul>
+          <li><a href="#">TERMS // END USER LICENSE</a></li>
+          <li><a href="#">BALLISTIC INTEGRITY PROTOCOL</a></li>
+          <li><a href="#">THERMAL PEEL LAB METRICS</a></li>
+          <li><a href="#">GLOBAL FREIGHT SECURE ENCLAVE</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <label>STAMP AUTHENTICITY</label>
+        <div class="barcode-footer">
+          <svg viewBox="0 0 160 50" aria-hidden="true">
+            <rect x="0" y="0" width="3" height="50" fill="#CCFF00"/>
+            <rect x="6" y="0" width="8" height="50" fill="#CCFF00"/>
+            <rect x="18" y="0" width="2" height="50" fill="#CCFF00"/>
+            <rect x="24" y="0" width="12" height="50" fill="#CCFF00"/>
+            <rect x="40" y="0" width="4" height="50" fill="#CCFF00"/>
+            <rect x="48" y="0" width="6" height="50" fill="#CCFF00"/>
+            <rect x="60" y="0" width="14" height="50" fill="#CCFF00"/>
+            <rect x="80" y="0" width="3" height="50" fill="#CCFF00"/>
+            <rect x="88" y="0" width="7" height="50" fill="#CCFF00"/>
+            <rect x="100" y="0" width="10" height="50" fill="#CCFF00"/>
+            <rect x="116" y="0" width="5" height="50" fill="#CCFF00"/>
+            <rect x="126" y="0" width="14" height="50" fill="#CCFF00"/>
+            <rect x="145" y="0" width="4" height="50" fill="#CCFF00"/>
+            <rect x="153" y="0" width="5" height="50" fill="#CCFF00"/>
+          </svg>
+          <span class="auth-hash-txt">AUTH_HASH: 0x981C_DSTK_REV04</span>
+        </div>
+      </div>
+    </div>
+    <div class="footer-baseline">
+      <span>© 2025 DISTIK APPAREL CORP. ALL PROTOCOLS RESERVED.</span>
+      <span class="acid-mark">[ INDUSTRIAL ACID NEO-BRUTALISM ]</span>
+    </div>
+  </footer>
+
+  <!-- INTERACTIVE CART MANIFEST DRAWER -->
+  <aside class="cart-manifest-modal" id="cartModal" aria-hidden="true">
+    <div class="cm-backdrop" id="cmBackdrop"></div>
+    <div class="cm-panel">
+      <div class="cm-header">
+        <div class="cm-title-grp">
+          <span class="cm-tag">MANIFEST REGISTER</span>
+          <h3>ACTIVE LOADOUT ORDERS</h3>
+        </div>
+        <button class="cm-close-btn" id="cmCloseBtn" aria-label="Close Manifest">[✕ CLOSE]</button>
+      </div>
+      <div class="cm-body" id="cmBody">
+        <div class="cm-empty">NO TACTICAL UNITS COMMANDEERED.</div>
+      </div>
+      <div class="cm-footer">
+        <div class="cm-total-row">
+          <span>TOTAL ESTIMATED WEIGHT &amp; VAL:</span>
+          <strong id="cmTotalVal">$0.00</strong>
+        </div>
+        <button class="btn-primary cm-checkout-btn" id="cmCheckoutBtn">INITIALIZE SECURE DISPATCH</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- COLLAPSIBLE SIGNATURE EFFECT INFO BADGE -->
+  <aside class="effect-badge-container" id="effectBadgeContainer">
+    <button class="effect-badge-toggle" id="effectBadgeToggle" aria-label="Toggle Signature Effect Info">
+      <span class="badge-led"></span>
+      <span class="badge-title-txt">EFFECT INFO</span>
+      <span class="badge-chevron" id="badgeChevron">▲</span>
+    </button>
+    <div class="effect-badge-drawer" id="effectBadgeDrawer">
+      <div class="drawer-header">
+        <span class="drawer-tag">SIGNATURE EFFECT</span>
+        <h4>Thermal spectrum RGB heat-distortion peel</h4>
+      </div>
+      <p class="drawer-desc">
+        Hovering over garment lookbook items generates an inverted thermal false-color infrared gradient via a WebGL fragment shader, scattering typography coordinates along high-contrast chromatic displacement ripples.
+      </p>
+      <div class="drawer-meta">
+        <span>TECH: WebGL 2.0 / Fragment Shader</span>
+        <span class="acid-pill">ACTIVE</span>
+      </div>
+    </div>
+  </aside>
+</body>
+</html>

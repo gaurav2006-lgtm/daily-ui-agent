@@ -1,0 +1,43 @@
+{
+  "date": "2027-01-01",
+  "folder": "2027-01-01-distik",
+  "brandName": "DISTIK",
+  "category": "Streetwear Fashion",
+  "aesthetic": "Industrial Acid Neo-Brutalism",
+  "layoutTwist": "Deconstructed garment spec rail anchoring an asymmetrical diagonal viewport split, where product imagery slides along parallel opposing velocity tracks counterbalanced by vertical barcode stamps",
+  "colors": {
+    "background": "#0B0C0E",
+    "surface": "#16181C",
+    "text": "#F2F4F8",
+    "accent": "#CCFF00"
+  },
+  "fonts": {
+    "heading": "Unbounded",
+    "body": "Space Grotesk"
+  },
+  "signatureEffect": "Thermal spectrum RGB heat-distortion peel",
+  "effectSummary": "Hovering over garment lookbook items generates an inverted thermal false-color infrared gradient via a WebGL fragment shader, scattering typography coordinates along high-contrast chromatic displacement ripples.",
+  "imageKeywords": [
+    "cyberpunk streetwear",
+    "tactical outerwear",
+    "concrete model"
+  ],
+  "images": [
+    {
+      "keyword": "cyberpunk streetwear",
+      "url": "https://images.unsplash.com/photo-1568225003887-a77d64cd1306?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTgxNjI1fDB8MXxzZWFyY2h8MXx8Y3liZXJwdW5rJTIwc3RyZWV0d2VhcnxlbnwwfDB8fHwxNzk4Nzg2NTE5fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "photographer": "Olga Bast"
+    },
+    {
+      "keyword": "tactical outerwear",
+      "url": "https://images.unsplash.com/photo-1644382992920-f3961043c9a5?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTgxNjI1fDB8MXxzZWFyY2h8MXx8dGFjdGljYWwlMjBvdXRlcndlYXJ8ZW58MHwwfHx8MTc5ODc4NjUxOXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "photographer": "Maxim Potkin ❄"
+    },
+    {
+      "keyword": "concrete model",
+      "url": "https://images.unsplash.com/photo-1546414701-81cc6963c67f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTgxNjI1fDB8MXxzZWFyY2h8MXx8Y29uY3JldGUlMjBtb2RlbHxlbnwwfDB8fHwxNzk4Nzg2NTIwfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "photographer": "Simone Hutsch"
+    }
+  ],
+  "lessonLearned": "For neo-brutalist and high-concept technical interfaces, layer interactive physical affordances (tactile box-shadow offsets, Web Audio micro-haptics, live telemetry feeds, and dynamic shader mode toggles) to prevent technical aesthetic from feeling like a static graphic poster."
+}

@@ -9,5 +9,16 @@
     "accentColor": "#B85430",
     "signatureEffect": "Interactive blueprint CAD crosshair peel",
     "effectSummary": "Hovering over photographic renders reveals an underlying vector CAD wireframe via an interactive SVG mask that tracks cursor velocity. A lightweight custom crosshair dynamically projects live X/Y structural coordinates along the grid axes."
+  },
+  {
+    "date": "2027-01-01",
+    "folder": "2027-01-01-distik",
+    "brandName": "DISTIK",
+    "category": "Streetwear Fashion",
+    "aesthetic": "Industrial Acid Neo-Brutalism",
+    "layoutTwist": "Deconstructed garment spec rail anchoring an asymmetrical diagonal viewport split, where product imagery slides along parallel opposing velocity tracks counterbalanced by vertical barcode stamps",
+    "accentColor": "#CCFF00",
+    "signatureEffect": "Thermal spectrum RGB heat-distortion peel",
+    "effectSummary": "Hovering over garment lookbook items generates an inverted thermal false-color infrared gradient via a WebGL fragment shader, scattering typography coordinates along high-contrast chromatic displacement ripples."
   }
 ]
