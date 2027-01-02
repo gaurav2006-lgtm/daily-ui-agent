@@ -5,29 +5,57 @@ const GEMINI_API_KEY = process.env.GEMINI_API_KEY;
 const UNSPLASH_ACCESS_KEY = process.env.UNSPLASH_ACCESS_KEY;
 const GEMINI_MODEL = "gemini-3.8-flash";
 
-// Helper: Call Gemini API with strict JSON output
-async function askGeminiJSON(prompt) {
+// Helper: Call Gemini API with safe JSON parsing + auto-retry
+async function askGeminiJSON(prompt, retries = 3) {
   const url = `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent?key=${GEMINI_API_KEY}`;
-  const res = await fetch(url, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({
-      contents: [{ parts: [{ text: prompt }] }],
-      generationConfig: {
-        responseMimeType: "application/json"
+
+  for (let attempt = 1; attempt <= retries; attempt++) {
+    const res = await fetch(url, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        contents: [{ parts: [{ text: prompt }] }],
+        generationConfig: {
+          responseMimeType: "application/json"
+        }
+      })
+    });
+
+    if (!res.ok) {
+      const errText = await res.text();
+      if (res.status === 503 && attempt < retries) {
+        console.log(`Gemini 503 high demand. Waiting 10s before retry ${attempt + 1}/${retries}...`);
+        await new Promise((r) => setTimeout(r, 10000));
+        continue;
       }
-    })
-  });
+      throw new Error(`Gemini API Error: ${res.status} ${errText}`);
+    }
 
-  if (!res.ok) {
-    throw new Error(`Gemini API Error: ${res.status} ${await res.text()}`);
+    const data = await res.json();
+    let text = data.candidates?.[0]?.content?.parts?.[0]?.text;
+    if (!text) throw new Error("Empty response from Gemini API");
+
+    // Clean markdown code fences if present and isolate the outer JSON object
+    text = text.replace(/^```json\s*/i, "").replace(/```\s*$/i, "").trim();
+    const start = text.indexOf("{");
+    const end = text.lastIndexOf("}");
+    if (start !== -1 && end !== -1) {
+      text = text.slice(start, end + 1);
+    }
+
+    try {
+      return JSON.parse(text);
+    } catch (parseErr) {
+      if (attempt < retries) {
+        console.log(`Invalid JSON from Gemini (${parseErr.message}). Retrying ${attempt + 1}/${retries}...`);
+        await new Promise((r) => setTimeout(r, 5000));
+        continue;
+      }
+      throw parseErr;
+    }
   }
-
-  const data = await res.json();
-  const text = data.candidates?.[0]?.content?.parts?.[0]?.text;
-  if (!text) throw new Error("Empty response from Gemini API");
-  return JSON.parse(text);
 }
+
 
 // Helper: Fetch real HD photos from Unsplash API
 async function fetchImages(keywords) {
