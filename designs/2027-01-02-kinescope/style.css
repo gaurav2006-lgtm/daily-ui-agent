@@ -1,0 +1,1136 @@
+/* --------------------------------------------------------------------------
+   KINESCOPE // Hi-Fi Audiovisual Broadcast Console & Minimalist Noir
+   Theme: High-End Hardware Analog-Digital Mastering Console
+   Colors:
+     Deep Obsidian:      #050607
+     Chassis Gunmetal:   #0e1013
+     Subsurface Slate:   #15181d
+     High-Tensile Trim:  #252a33
+     Highlight Chrome:   #404654
+     Phosphor P31 Green: #00f076
+     Tally Amber/Red:    #ff2a4b / #ffaa00
+     Text Bone/Ivory:    #f5f3ec
+-------------------------------------------------------------------------- */
+
+:root {
+  --bg-deep: #050607;
+  --surface-chassis: #0d0f12;
+  --surface-deck: #13161c;
+  --surface-raised: #1b1f27;
+  --surface-recessed: #08090b;
+  --border-rack: #20242d;
+  --border-highlight: #3b4252;
+  --border-active: rgba(0, 240, 118, 0.45);
+  --text-main: #f5f3ec;
+  --text-muted: #888f9e;
+  --text-dim: #494e5c;
+  --accent-phosphor: #00f076;
+  --accent-glow: rgba(0, 240, 118, 0.55);
+  --accent-faint: rgba(0, 240, 118, 0.12);
+  --danger-led: #ff2a4b;
+  --warning-led: #ffaa00;
+  --font-display: 'Unbounded', sans-serif;
+  --font-mono: 'Space Mono', monospace;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  background-color: var(--bg-deep);
+  color: var(--text-main);
+  font-family: var(--font-mono);
+  overflow: hidden;
+  user-select: none;
+}
+
+/* --------------------------------------------------------------------------
+   Master Shell & CRT Ambient Illusion
+-------------------------------------------------------------------------- */
+.console-frame {
+  display: flex;
+  flex-direction: column;
+  width: 100vw;
+  height: 100vh;
+  position: relative;
+  background: radial-gradient(110% 110% at 50% 30%, #11141a 0%, #060708 100%);
+  border: 1px solid var(--border-rack);
+  overflow: hidden;
+}
+
+/* High-Precision Scanlines and Glass Glare */
+.crt-screen-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 80;
+  background: linear-gradient(rgba(18, 20, 25, 0) 50%, rgba(0, 0, 0, 0.4) 50%),
+              linear-gradient(90deg, rgba(255, 0, 0, 0.03), rgba(0, 255, 0, 0.015), rgba(0, 180, 255, 0.03));
+  background-size: 100% 3px, 6px 100%;
+  opacity: 0.9;
+}
+
+.crt-vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 81;
+  background: radial-gradient(circle at center, transparent 60%, rgba(0, 0, 0, 0.8) 100%);
+}
+
+/* --------------------------------------------------------------------------
+   1. Console Master Header & Masthead
+-------------------------------------------------------------------------- */
+.console-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.65rem 1.6rem;
+  height: 64px;
+  background: linear-gradient(180deg, var(--surface-deck) 0%, var(--surface-chassis) 100%);
+  border-bottom: 1px solid var(--border-rack);
+  position: relative;
+  z-index: 35;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.7);
+}
+
+.brand-cluster {
+  display: flex;
+  align-items: center;
+  gap: 1.1rem;
+}
+
+.tally-lamp-wrap {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  background: #08090b;
+  border: 1px solid #1f232b;
+  padding: 4px 8px;
+  border-radius: 2px;
+}
+
+.tally-led {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--danger-led);
+  box-shadow: 0 0 10px var(--danger-led), 0 0 2px #fff;
+  animation: tally-flicker 3s infinite;
+}
+
+@keyframes tally-flicker {
+  0%, 100% { opacity: 1; }
+  92% { opacity: 0.85; }
+  94% { opacity: 0.4; }
+  96% { opacity: 1; }
+}
+
+.tally-text {
+  font-size: 0.58rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  color: var(--danger-led);
+}
+
+.brand-titles {
+  display: flex;
+  flex-direction: column;
+}
+
+.brand-title {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 1.18rem;
+  letter-spacing: 0.14em;
+  color: var(--text-main);
+  line-height: 1.1;
+}
+
+.chassis-id {
+  font-size: 0.55rem;
+  color: var(--text-muted);
+  letter-spacing: 0.09em;
+}
+
+.telemetry-cluster {
+  display: flex;
+  align-items: center;
+  gap: 1.8rem;
+}
+
+.telemetry-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.telemetry-label {
+  font-size: 0.52rem;
+  color: var(--text-dim);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.telemetry-value {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--text-main);
+  letter-spacing: 0.05em;
+}
+
+.telemetry-value.accent {
+  color: var(--accent-phosphor);
+  text-shadow: 0 0 8px var(--accent-glow);
+}
+
+.synth-audio-btn {
+  background: #11141a;
+  border: 1px solid var(--border-rack);
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  font-weight: 700;
+  padding: 3px 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border-radius: 2px;
+  letter-spacing: 0.05em;
+}
+
+.synth-audio-btn:hover {
+  border-color: var(--accent-phosphor);
+  color: var(--accent-phosphor);
+}
+
+.synth-audio-btn.active {
+  background: rgba(0, 240, 118, 0.15);
+  border-color: var(--accent-phosphor);
+  color: var(--accent-phosphor);
+  box-shadow: 0 0 10px rgba(0, 240, 118, 0.25);
+}
+
+.transport-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.btn-transport {
+  background: var(--surface-raised);
+  border: 1px solid var(--border-rack);
+  color: var(--text-main);
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  font-weight: 700;
+  padding: 0.45rem 0.95rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+  border-radius: 2px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  transition: all 0.15s ease;
+}
+
+.btn-transport:hover {
+  border-color: var(--accent-phosphor);
+  color: var(--accent-phosphor);
+}
+
+.btn-live-toggle.active {
+  border-color: rgba(0, 240, 118, 0.5);
+  color: var(--accent-phosphor);
+  box-shadow: inset 0 0 8px rgba(0, 240, 118, 0.15);
+}
+
+.transport-indicator {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent-phosphor);
+  box-shadow: 0 0 8px var(--accent-phosphor);
+  animation: pulse-glow 1.2s infinite alternate ease-in-out;
+}
+
+@keyframes pulse-glow {
+  0% { transform: scale(0.85); opacity: 0.4; }
+  100% { transform: scale(1.15); opacity: 1; box-shadow: 0 0 10px var(--accent-phosphor); }
+}
+
+/* --------------------------------------------------------------------------
+   2. Worksurface Deck Layout
+-------------------------------------------------------------------------- */
+.console-body {
+  display: flex;
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+  min-height: 0;
+}
+
+/* --------------------------------------------------------------------------
+   Audio Stem Console Mixer (Left Rail)
+-------------------------------------------------------------------------- */
+.stem-rail {
+  width: 290px;
+  min-width: 290px;
+  background-color: var(--surface-recessed);
+  border-right: 1px solid var(--border-rack);
+  display: flex;
+  flex-direction: column;
+  z-index: 30;
+  box-shadow: 8px 0 24px rgba(0, 0, 0, 0.6);
+}
+
+.stem-rail-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.7rem 0.95rem;
+  border-bottom: 1px solid var(--border-rack);
+  background: var(--surface-deck);
+}
+
+.stem-rail-title {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.module-badge {
+  font-size: 0.52rem;
+  font-weight: 700;
+  padding: 1px 4px;
+  background: #000;
+  color: var(--accent-phosphor);
+  border: 1px solid rgba(0, 240, 118, 0.4);
+  border-radius: 2px;
+}
+
+.module-tag {
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  color: var(--text-main);
+}
+
+.stem-sum {
+  font-size: 0.55rem;
+  color: var(--accent-phosphor);
+  letter-spacing: 0.05em;
+}
+
+.stem-channels {
+  display: flex;
+  flex: 1;
+  padding: 0.65rem 0.45rem;
+  gap: 0.45rem;
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(255, 255, 255, 0.015),
+    rgba(255, 255, 255, 0.015) 1px,
+    transparent 1px,
+    transparent 12px
+  );
+}
+
+.stem-strip {
+  flex: 1;
+  background: linear-gradient(180deg, #101318 0%, #0a0b0e 100%);
+  border: 1px solid var(--border-rack);
+  border-radius: 3px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0.6rem 0.2rem;
+  position: relative;
+  gap: 0.5rem;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  transition: border-color 0.2s ease;
+}
+
+.stem-strip.active-bus {
+  border-color: rgba(0, 240, 118, 0.4);
+  background: linear-gradient(180deg, #13171e 0%, #0c0e12 100%);
+}
+
+.strip-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 2px;
+}
+
+.ch-num {
+  font-size: 0.52rem;
+  color: var(--text-dim);
+  letter-spacing: 0.05em;
+}
+
+.ch-name {
+  font-size: 0.56rem;
+  font-weight: 700;
+  color: var(--text-main);
+  letter-spacing: 0.04em;
+}
+
+/* Precision VU Meter with Peak LED */
+.vu-meter {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  width: 16px;
+}
+
+.vu-clip-led {
+  width: 5px;
+  height: 5px;
+  background: #301015;
+  border-radius: 50%;
+  border: 1px solid #1a0508;
+  transition: background 0.1s ease;
+}
+
+.vu-clip-led.active {
+  background: var(--danger-led);
+  box-shadow: 0 0 6px var(--danger-led);
+}
+
+.vu-track {
+  width: 5px;
+  height: 96px;
+  background: #040506;
+  border: 1px solid #1c2029;
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  border-radius: 1px;
+  overflow: hidden;
+}
+
+.vu-fill {
+  width: 100%;
+  background: linear-gradient(0deg, #00f076 0%, #00f076 72%, #ffaa00 86%, #ff2a4b 100%);
+  box-shadow: 0 0 8px rgba(0, 240, 118, 0.5);
+  transition: height 0.06s cubic-bezier(0.1, 0.9, 0.2, 1);
+}
+
+.db-scale {
+  font-size: 0.48rem;
+  color: var(--text-dim);
+  font-weight: 700;
+}
+
+/* Fader Track & Hardware Handle */
+.fader-well {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  padding: 0.2rem 0;
+  width: 100%;
+}
+
+.fader-track-rule {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 2px;
+  height: 90%;
+  background: #000;
+  border-right: 1px solid #232731;
+  pointer-events: none;
+}
+
+.fader-slider {
+  -webkit-appearance: slider-vertical;
+  writing-mode: bt-lr;
+  width: 16px;
+  height: 100%;
+  cursor: ns-resize;
+  accent-color: var(--accent-phosphor);
+  background: transparent;
+  z-index: 2;
+}
+
+.strip-actions {
+  display: flex;
+  gap: 3px;
+}
+
+.stem-btn {
+  background: #0b0d10;
+  border: 1px solid var(--border-rack);
+  color: var(--text-dim);
+  font-family: var(--font-mono);
+  font-size: 0.55rem;
+  font-weight: 700;
+  padding: 3px 6px;
+  cursor: pointer;
+  border-radius: 1px;
+  transition: all 0.12s ease;
+}
+
+.stem-btn:hover {
+  border-color: var(--text-muted);
+  color: var(--text-main);
+}
+
+.stem-btn.active {
+  background: var(--accent-phosphor);
+  color: #000;
+  border-color: var(--accent-phosphor);
+  box-shadow: 0 0 8px rgba(0, 240, 118, 0.4);
+}
+
+.stem-btn.mute-btn.active {
+  background: var(--danger-led);
+  color: #fff;
+  border-color: var(--danger-led);
+  box-shadow: 0 0 8px rgba(255, 42, 75, 0.5);
+}
+
+/* Hardware Rotary Knobs */
+.stem-rail-footer {
+  padding: 0.75rem 0.6rem;
+  border-top: 1px solid var(--border-rack);
+  background: var(--surface-deck);
+}
+
+.knob-cluster {
+  display: flex;
+  justify-content: space-around;
+}
+
+.knob-indicator {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  cursor: pointer;
+}
+
+.knob-label {
+  font-size: 0.5rem;
+  color: var(--text-dim);
+  letter-spacing: 0.08em;
+}
+
+.knob-dial {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 40% 40%, #2a2f3a 0%, #101217 80%);
+  border: 1px solid #333845;
+  position: relative;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.8), inset 0 1px 1px rgba(255, 255, 255, 0.15);
+}
+
+.knob-rotor {
+  position: absolute;
+  top: 2px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 2px;
+  height: 8px;
+  background: var(--accent-phosphor);
+  border-radius: 1px;
+  box-shadow: 0 0 4px var(--accent-phosphor);
+  transform-origin: center 11px;
+  transition: transform 0.05s linear;
+}
+
+.knob-readout {
+  font-size: 0.48rem;
+  color: var(--text-muted);
+}
+
+/* --------------------------------------------------------------------------
+   Panoramic Kinetic Filmstrip Carousel
+-------------------------------------------------------------------------- */
+.panoramic-stage {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+  cursor: grab;
+  background: #07080a;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.panoramic-stage:active {
+  cursor: grabbing;
+}
+
+/* 35mm Sprocket Edge Strip */
+.film-sprockets {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 14px;
+  background: repeating-linear-gradient(
+    90deg,
+    transparent 0px,
+    transparent 16px,
+    #000 16px,
+    #000 28px,
+    transparent 28px,
+    transparent 44px
+  );
+  border-top: 1px solid #181c24;
+  border-bottom: 1px solid #181c24;
+  pointer-events: none;
+  z-index: 20;
+  opacity: 0.65;
+}
+
+.top-sprockets { top: 8px; }
+.bottom-sprockets { bottom: 8px; }
+
+.filmstrip-belt {
+  display: flex;
+  gap: 2.2rem;
+  padding: 0 5rem;
+  transform: translateX(0px);
+  will-change: transform;
+  transition: transform 0.08s linear;
+}
+
+/* Media Cell Framing */
+.film-cell {
+  flex: 0 0 540px;
+  background: var(--surface-chassis);
+  border: 1px solid var(--border-rack);
+  position: relative;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.85);
+  transition: border-color 0.25s ease, transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s ease;
+  border-radius: 2px;
+}
+
+.film-cell:hover,
+.film-cell.active {
+  border-color: var(--accent-phosphor);
+  box-shadow: 0 20px 48px rgba(0, 0, 0, 0.9), 0 0 16px rgba(0, 240, 118, 0.15);
+  transform: translateY(-4px);
+}
+
+.cell-bezel {
+  padding: 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.cell-header-hud {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.55rem;
+  color: var(--text-dim);
+  padding-bottom: 0.25rem;
+  border-bottom: 1px dashed var(--border-rack);
+}
+
+.hud-tag {
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.hud-live-tag {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--accent-phosphor);
+  letter-spacing: 0.06em;
+}
+
+.hud-dot {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--accent-phosphor);
+  box-shadow: 0 0 5px var(--accent-phosphor);
+}
+
+.cell-media-wrap {
+  position: relative;
+  width: 100%;
+  height: 300px;
+  overflow: hidden;
+  background: #000;
+  border: 1px solid #191c24;
+}
+
+.cell-media {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  filter: contrast(1.15) saturate(0.85);
+  transition: filter 0.4s ease, transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.film-cell:hover .cell-media {
+  transform: scale(1.03);
+  filter: contrast(1.22) saturate(1.12);
+}
+
+/* Signature Vector Oscilloscope Canvas */
+.oscilloscope-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 10;
+  mix-blend-mode: screen;
+}
+
+.crosshair-reticle {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 11;
+  background:
+    radial-gradient(circle at center, transparent 40px, rgba(0,0,0,0.2) 100%),
+    linear-gradient(to right, transparent 49.5%, rgba(0, 240, 118, 0.15) 50%, transparent 50.5%),
+    linear-gradient(to bottom, transparent 49.5%, rgba(0, 240, 118, 0.15) 50%, transparent 50.5%);
+  opacity: 0.8;
+}
+
+.cell-scanline-mask {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(transparent 50%, rgba(0, 240, 118, 0.08) 51%);
+  background-size: 100% 4px;
+  z-index: 12;
+  opacity: 0.85;
+}
+
+.cell-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: 0.2rem 0.1rem;
+}
+
+.cell-meta-top {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.55rem;
+  color: var(--text-dim);
+  letter-spacing: 0.08em;
+}
+
+.cell-title {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--text-main);
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+}
+
+.cell-stats {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.6rem;
+  color: var(--text-muted);
+  margin-top: 0.1rem;
+}
+
+.stat-mono .val-good {
+  color: var(--text-main);
+  font-weight: 700;
+}
+
+.accent-tag {
+  color: var(--accent-phosphor);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+/* Stage Floating HUD Guidance */
+.stage-hud-bar {
+  position: absolute;
+  bottom: 1.8rem;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 3rem;
+  pointer-events: none;
+  z-index: 25;
+}
+
+.hud-status-chip {
+  font-size: 0.58rem;
+  font-weight: 700;
+  color: var(--text-main);
+  background: rgba(14, 16, 20, 0.9);
+  border: 1px solid var(--border-rack);
+  padding: 0.3rem 0.7rem;
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.pulse-ring {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent-phosphor);
+  box-shadow: 0 0 6px var(--accent-phosphor);
+}
+
+.pan-hint {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-size: 0.6rem;
+  letter-spacing: 0.12em;
+  color: var(--text-dim);
+  background: rgba(14, 16, 20, 0.88);
+  padding: 0.35rem 1rem;
+  border: 1px solid var(--border-rack);
+  border-radius: 20px;
+  backdrop-filter: blur(8px);
+}
+
+.key-symbol {
+  color: var(--accent-phosphor);
+  font-weight: 700;
+}
+
+.hud-fps-pill {
+  font-size: 0.58rem;
+  color: var(--text-muted);
+  background: rgba(14, 16, 20, 0.9);
+  border: 1px solid var(--border-rack);
+  padding: 0.3rem 0.7rem;
+  border-radius: 20px;
+}
+
+/* --------------------------------------------------------------------------
+   3. Bisecting Horizontal Timecode Axis & Scrub Ruler
+-------------------------------------------------------------------------- */
+.timecode-bisect-axis {
+  height: 56px;
+  background-color: var(--surface-chassis);
+  border-top: 1px solid var(--border-rack);
+  border-bottom: 1px solid var(--border-rack);
+  position: relative;
+  z-index: 40;
+  cursor: ew-resize;
+  overflow: hidden;
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.6);
+}
+
+.ruler-stripes {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 200%;
+  height: 100%;
+  display: flex;
+  align-items: flex-start;
+  pointer-events: none;
+}
+
+.ruler-tick {
+  flex: 0 0 16px;
+  height: 12px;
+  border-left: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  align-items: flex-end;
+  font-size: 0.5rem;
+  color: var(--text-dim);
+  padding-left: 3px;
+}
+
+.ruler-tick.major {
+  height: 24px;
+  border-left: 1px solid var(--text-muted);
+  color: var(--text-muted);
+  font-weight: 700;
+}
+
+.scrubber-playhead {
+  position: absolute;
+  top: 0;
+  left: 25%;
+  bottom: 0;
+  width: 2px;
+  background: var(--accent-phosphor);
+  box-shadow: 0 0 10px var(--accent-phosphor);
+  pointer-events: none;
+  z-index: 45;
+  transition: left 0.05s linear;
+}
+
+.playhead-flag {
+  position: absolute;
+  top: 6px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #000;
+  border: 1px solid var(--accent-phosphor);
+  padding: 2px 8px;
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  white-space: nowrap;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.9), 0 0 8px rgba(0, 240, 118, 0.25);
+  border-radius: 2px;
+}
+
+.smpte-display {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 0.72rem;
+  color: var(--accent-phosphor);
+  letter-spacing: 0.04em;
+}
+
+.frame-flag {
+  font-size: 0.5rem;
+  color: var(--text-muted);
+  font-weight: 700;
+}
+
+.playhead-hairline {
+  width: 100%;
+  height: 100%;
+}
+
+/* --------------------------------------------------------------------------
+   4. Master Console Footer Deck
+-------------------------------------------------------------------------- */
+.console-footer {
+  height: 42px;
+  background-color: var(--surface-recessed);
+  border-top: 1px solid var(--border-rack);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 1.6rem;
+  font-size: 0.65rem;
+  z-index: 35;
+}
+
+.footer-block {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.footer-dim-tag {
+  color: var(--text-dim);
+  font-weight: 700;
+}
+
+.footer-bright-tag {
+  color: var(--text-main);
+  font-weight: 700;
+}
+
+.footer-bright-tag.accent {
+  color: var(--accent-phosphor);
+}
+
+.audio-status-pill {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--accent-phosphor);
+  font-size: 0.6rem;
+  letter-spacing: 0.05em;
+}
+
+.pulse-dot {
+  width: 6px;
+  height: 6px;
+  background: var(--accent-phosphor);
+  border-radius: 50%;
+  box-shadow: 0 0 6px var(--accent-phosphor);
+}
+
+/* --------------------------------------------------------------------------
+   5. Collapsible Floating Effect Info Badge
+-------------------------------------------------------------------------- */
+.effect-badge-container {
+  position: fixed;
+  bottom: 54px;
+  right: 1.6rem;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  font-family: var(--font-mono);
+}
+
+.effect-badge-toggle {
+  background: rgba(14, 16, 20, 0.95);
+  border: 1px solid var(--accent-phosphor);
+  color: var(--text-main);
+  padding: 0.5rem 0.9rem;
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  cursor: pointer;
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  font-weight: 700;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.7), 0 0 12px rgba(0, 240, 118, 0.25);
+  border-radius: 2px;
+  transition: all 0.2s ease;
+}
+
+.effect-badge-toggle:hover {
+  background: var(--surface-raised);
+  box-shadow: 0 6px 24px rgba(0, 240, 118, 0.4);
+}
+
+.badge-led {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent-phosphor);
+  box-shadow: 0 0 8px var(--accent-phosphor);
+}
+
+.badge-chevron {
+  font-size: 0.55rem;
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.badge-chevron.open {
+  transform: rotate(180deg);
+}
+
+.effect-badge-drawer {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.35s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.25s ease;
+  opacity: 0;
+  width: 330px;
+  margin-bottom: 8px;
+}
+
+.effect-badge-drawer.is-open {
+  max-height: 320px;
+  opacity: 1;
+}
+
+.badge-inner-body {
+  background: rgba(10, 12, 15, 0.98);
+  border: 1px solid var(--border-rack);
+  border-left: 3px solid var(--accent-phosphor);
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.95);
+  backdrop-filter: blur(12px);
+}
+
+.badge-meta-row {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.badge-spec-label {
+  font-size: 0.55rem;
+  color: var(--text-dim);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.badge-signature-name {
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: var(--accent-phosphor);
+}
+
+.badge-summary-text {
+  font-size: 0.62rem;
+  line-height: 1.55;
+  color: var(--text-muted);
+}
+
+.badge-telemetry-row {
+  display: flex;
+  justify-content: space-between;
+  border-top: 1px dashed var(--border-rack);
+  padding-top: 0.5rem;
+  font-size: 0.58rem;
+  color: var(--text-dim);
+}
+
+.badge-telemetry-row strong {
+  color: var(--accent-phosphor);
+}
+
+/* --------------------------------------------------------------------------
+   6. Responsive Adaptations
+-------------------------------------------------------------------------- */
+@media (max-width: 980px) {
+  .stem-rail {
+    width: 220px;
+    min-width: 220px;
+  }
+  .film-cell {
+    flex: 0 0 420px;
+  }
+  .cell-media-wrap {
+    height: 240px;
+  }
+  .hide-md {
+    display: none;
+  }
+}
+
+@media (max-width: 720px) {
+  .console-header {
+    padding: 0.5rem 1rem;
+  }
+  .stem-rail {
+    display: none;
+  }
+  .film-cell {
+    flex: 0 0 85vw;
+  }
+  .cell-media-wrap {
+    height: 220px;
+  }
+  .hide-sm {
+    display: none;
+  }
+  .stage-hud-bar {
+    padding: 0 1rem;
+  }
+  .hud-fps-pill, .hud-status-chip {
+    display: none;
+  }
+  .effect-badge-drawer {
+    width: calc(100vw - 2.5rem);
+  }
+}

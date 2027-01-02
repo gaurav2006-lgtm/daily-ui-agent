@@ -1,0 +1,43 @@
+{
+  "date": "2027-01-02",
+  "folder": "2027-01-02-kinescope",
+  "brandName": "KINESCOPE",
+  "category": "Music & Video Streaming",
+  "aesthetic": "Hi-Fi Broadcast Console & Minimalist Noir",
+  "layoutTwist": "Horizontal timecode axis bisecting the viewport, anchoring an interactive 4-channel audio stem rail on the left against a kinetic panoramic filmstrip carousel that scrubs synchronized footage on cursor pan",
+  "colors": {
+    "background": "#08090A",
+    "surface": "#121417",
+    "text": "#F2EFE9",
+    "accent": "#00F076"
+  },
+  "fonts": {
+    "heading": "Unbounded",
+    "body": "Space Mono"
+  },
+  "signatureEffect": "Acoustic Phosphor Oscilloscope Wave-Mask",
+  "effectSummary": "Hovering over streaming media tiles projects a responsive vector soundwave ribbon that modulates its amplitude based on pointer acceleration, continuously slicing video frames through high-precision CRT scanlines.",
+  "imageKeywords": [
+    "modular synthesizer",
+    "cinematography studio",
+    "analog broadcast"
+  ],
+  "images": [
+    {
+      "keyword": "modular synthesizer",
+      "url": "https://images.unsplash.com/photo-1600148272607-7bbf03a40d3b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTgxNjI1fDB8MXxzZWFyY2h8MXx8bW9kdWxhciUyMHN5bnRoZXNpemVyfGVufDB8MHx8fDE3OTg4NzMwMTZ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "photographer": "Ryunosuke Kikuno"
+    },
+    {
+      "keyword": "cinematography studio",
+      "url": "https://images.unsplash.com/photo-1637250096679-c10f2751def8?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTgxNjI1fDB8MXxzZWFyY2h8MXx8Y2luZW1hdG9ncmFwaHklMjBzdHVkaW98ZW58MHwwfHx8MTc5ODg3MzAxNnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "photographer": "Jakob Owens"
+    },
+    {
+      "keyword": "analog broadcast",
+      "url": "https://images.unsplash.com/photo-1573399054516-90665ecc44be?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTgxNjI1fDB8MXxzZWFyY2h8MXx8YW5hbG9nJTIwYnJvYWRjYXN0fGVufDB8MHx8fDE3OTg4NzMwMTd8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "photographer": "Diego González"
+    }
+  ],
+  "lessonLearned": "For high-precision technical instrument and console UIs, tactile authenticity depends on micro-calibrations: combine physical skeuomorphic cues (knurled dials, tally LEDs, peak-clip thresholds, 35mm film sprockets) with fluid kinetic scrubbing and responsive pointer acceleration feedback."
+}

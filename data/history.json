@@ -20,5 +20,16 @@
     "accentColor": "#CCFF00",
     "signatureEffect": "Thermal spectrum RGB heat-distortion peel",
     "effectSummary": "Hovering over garment lookbook items generates an inverted thermal false-color infrared gradient via a WebGL fragment shader, scattering typography coordinates along high-contrast chromatic displacement ripples."
+  },
+  {
+    "date": "2027-01-02",
+    "folder": "2027-01-02-kinescope",
+    "brandName": "KINESCOPE",
+    "category": "Music & Video Streaming",
+    "aesthetic": "Hi-Fi Broadcast Console & Minimalist Noir",
+    "layoutTwist": "Horizontal timecode axis bisecting the viewport, anchoring an interactive 4-channel audio stem rail on the left against a kinetic panoramic filmstrip carousel that scrubs synchronized footage on cursor pan",
+    "accentColor": "#00F076",
+    "signatureEffect": "Acoustic Phosphor Oscilloscope Wave-Mask",
+    "effectSummary": "Hovering over streaming media tiles projects a responsive vector soundwave ribbon that modulates its amplitude based on pointer acceleration, continuously slicing video frames through high-precision CRT scanlines."
   }
 ]

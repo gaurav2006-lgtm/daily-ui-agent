@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KINESCOPE // Hi-Fi Audiovisual Broadcast Console</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Unbounded:wght@300;400;600;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="console-frame">
+    <!-- High-Definition CRT Phosphor Glare & Aperture Grille Overlay -->
+    <div class="crt-screen-overlay" aria-hidden="true"></div>
+    <div class="crt-vignette" aria-hidden="true"></div>
+
+    <!-- Master Console Header -->
+    <header class="console-header">
+      <div class="brand-cluster">
+        <div class="tally-lamp-wrap">
+          <span class="tally-led live-tally" id="master-tally" title="ON AIR TALLY"></span>
+          <span class="tally-text">ON AIR</span>
+        </div>
+        <div class="brand-titles">
+          <h1 class="brand-title">KINESCOPE</h1>
+          <span class="chassis-id">SERIES-TX909 // ULTRA MASTER BUS</span>
+        </div>
+      </div>
+
+      <div class="telemetry-cluster">
+        <div class="telemetry-item">
+          <span class="telemetry-label">MASTER SYNC</span>
+          <span class="telemetry-value accent" id="clock-sync-readout">48.000 kHz // 24-BIT LE</span>
+        </div>
+        <div class="telemetry-item hide-sm">
+          <span class="telemetry-label">CARRIER FREQ</span>
+          <span class="telemetry-value" id="carrier-freq-readout">842.15 MHz</span>
+        </div>
+        <div class="telemetry-item hide-md">
+          <span class="telemetry-label">PHOSPHOR EMITTER</span>
+          <span class="telemetry-value" id="emitter-status">READY [525L NTSC]</span>
+        </div>
+        <div class="telemetry-item">
+          <span class="telemetry-label">SYNTH AUDIO</span>
+          <button class="synth-audio-btn" id="synth-toggle" aria-label="Toggle Analog Audio Engine">ENGAGE DSP</button>
+        </div>
+      </div>
+
+      <div class="transport-controls">
+        <button class="btn-transport btn-live-toggle active" id="btn-play-pause" aria-label="Toggle Playback">
+          <span class="transport-indicator"></span>
+          <span class="transport-label" id="playback-text">BROADCASTING</span>
+        </button>
+        <button class="btn-transport" id="btn-reset-head" aria-label="Recenter Playhead">RST // 00:00</button>
+      </div>
+    </header>
+
+    <!-- Main Console Worksurface -->
+    <main class="console-body">
+      <!-- 4-Channel Precision Audio Stem Mixer Rail -->
+      <aside class="stem-rail" id="stem-rail" aria-label="Audio Stem Mixer">
+        <div class="stem-rail-header">
+          <div class="stem-rail-title">
+            <span class="module-badge">DS-400</span>
+            <span class="module-tag">AUDIO MULTITRACK</span>
+          </div>
+          <span class="stem-sum" id="master-bus-mode">DISCRETE 4-CH</span>
+        </div>
+
+        <div class="stem-channels">
+          <!-- Stem 1 -->
+          <div class="stem-strip" data-channel="1" data-basehz="55">
+            <div class="strip-meta">
+              <span class="ch-num">CH 01</span>
+              <span class="ch-name">SUB/BASS</span>
+            </div>
+            <div class="vu-meter" aria-label="Channel 1 VU meter">
+              <div class="vu-clip-led"></div>
+              <div class="vu-track"><div class="vu-fill" style="height: 74%"></div></div>
+              <span class="db-scale">-3dB</span>
+            </div>
+            <div class="fader-well">
+              <div class="fader-track-rule"></div>
+              <input type="range" class="fader-slider" min="0" max="100" value="84" orient="vertical" aria-label="Channel 1 Fader">
+            </div>
+            <div class="strip-actions">
+              <button class="stem-btn mute-btn" title="Mute">M</button>
+              <button class="stem-btn solo-btn" title="Solo">S</button>
+            </div>
+          </div>
+
+          <!-- Stem 2 -->
+          <div class="stem-strip" data-channel="2" data-basehz="110">
+            <div class="strip-meta">
+              <span class="ch-num">CH 02</span>
+              <span class="ch-name">MOD/DRONE</span>
+            </div>
+            <div class="vu-meter" aria-label="Channel 2 VU meter">
+              <div class="vu-clip-led"></div>
+              <div class="vu-track"><div class="vu-fill" style="height: 58%"></div></div>
+              <span class="db-scale">-6dB</span>
+            </div>
+            <div class="fader-well">
+              <div class="fader-track-rule"></div>
+              <input type="range" class="fader-slider" min="0" max="100" value="68" orient="vertical" aria-label="Channel 2 Fader">
+            </div>
+            <div class="strip-actions">
+              <button class="stem-btn mute-btn" title="Mute">M</button>
+              <button class="stem-btn solo-btn" title="Solo">S</button>
+            </div>
+          </div>
+
+          <!-- Stem 3 -->
+          <div class="stem-strip" data-channel="3" data-basehz="220">
+            <div class="strip-meta">
+              <span class="ch-num">CH 03</span>
+              <span class="ch-name">OPTIC/VOX</span>
+            </div>
+            <div class="vu-meter" aria-label="Channel 3 VU meter">
+              <div class="vu-clip-led active"></div>
+              <div class="vu-track"><div class="vu-fill" style="height: 92%"></div></div>
+              <span class="db-scale">+1dB</span>
+            </div>
+            <div class="fader-well">
+              <div class="fader-track-rule"></div>
+              <input type="range" class="fader-slider" min="0" max="100" value="92" orient="vertical" aria-label="Channel 3 Fader">
+            </div>
+            <div class="strip-actions">
+              <button class="stem-btn mute-btn" title="Mute">M</button>
+              <button class="stem-btn solo-btn active" title="Solo">S</button>
+            </div>
+          </div>
+
+          <!-- Stem 4 -->
+          <div class="stem-strip active-bus" data-channel="4" data-basehz="440">
+            <div class="strip-meta">
+              <span class="ch-num">CH 04</span>
+              <span class="ch-name">FOLEY/ENV</span>
+            </div>
+            <div class="vu-meter" aria-label="Channel 4 VU meter">
+              <div class="vu-clip-led"></div>
+              <div class="vu-track"><div class="vu-fill" style="height: 48%"></div></div>
+              <span class="db-scale">-12dB</span>
+            </div>
+            <div class="fader-well">
+              <div class="fader-track-rule"></div>
+              <input type="range" class="fader-slider" min="0" max="100" value="54" orient="vertical" aria-label="Channel 4 Fader">
+            </div>
+            <div class="strip-actions">
+              <button class="stem-btn mute-btn" title="Mute">M</button>
+              <button class="stem-btn solo-btn" title="Solo">S</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="stem-rail-footer">
+          <div class="knob-cluster">
+            <div class="knob-indicator" id="knob-saturation">
+              <span class="knob-label">TAPE SAT</span>
+              <div class="knob-dial" data-val="45">
+                <div class="knob-rotor"></div>
+              </div>
+              <span class="knob-readout">45%</span>
+            </div>
+            <div class="knob-indicator" id="knob-resonance">
+              <span class="knob-label">Q-RESON</span>
+              <div class="knob-dial" data-val="68">
+                <div class="knob-rotor" style="transform: rotate(50deg);"></div>
+              </div>
+              <span class="knob-readout">68%</span>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Panoramic Kinetic Carousel Stage -->
+      <section class="panoramic-stage" id="stage-viewport">
+        <!-- Perforated 35mm Sprocket Top Line -->
+        <div class="film-sprockets top-sprockets" aria-hidden="true"></div>
+
+        <div class="filmstrip-belt" id="filmstrip-track">
+          <!-- Cell 01 -->
+          <article class="film-cell active" data-index="0" data-title="POLYPHONIC VOLTAGE ARC" data-carrier="CH-01 // 142 Hz">
+            <div class="cell-bezel">
+              <div class="cell-header-hud">
+                <span class="hud-tag">SIG-IN: 142 Hz</span>
+                <span class="hud-live-tag"><span class="hud-dot"></span>REC SYNC</span>
+              </div>
+              <div class="cell-media-wrap">
+                <img src="https://images.unsplash.com/photo-1600148272607-7bbf03a40d3b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTgxNjI1fDB8MXxzZWFyY2h8MXx8bW9kdWxhciUyMHN5bnRoZXNpemVyfGVufDB8MHx8fDE3OTg4NzMwMTZ8MA&ixlib=rb-4.1.0&q=80&w=1080" alt="Modular Synthesizer patch cables and frequency generators" class="cell-media" />
+                <canvas class="oscilloscope-canvas"></canvas>
+                <div class="crosshair-reticle"></div>
+                <div class="cell-scanline-mask"></div>
+              </div>
+              <div class="cell-meta">
+                <div class="cell-meta-top">
+                  <span class="cell-index">REEL // 001</span>
+                  <span class="cell-duration">04:12:00</span>
+                </div>
+                <h2 class="cell-title">POLYPHONIC VOLTAGE ARC</h2>
+                <div class="cell-stats">
+                  <span class="stat-mono">A/V DIVERGENCE: <span class="val-good">+0.002ms</span></span>
+                  <span class="accent-tag">ANALOG MODULAR</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Cell 02 -->
+          <article class="film-cell" data-index="1" data-title="ANAMORPHIC RIGGING CINE" data-carrier="CH-02 // 440 Hz">
+            <div class="cell-bezel">
+              <div class="cell-header-hud">
+                <span class="hud-tag">SIG-IN: 440 Hz</span>
+                <span class="hud-live-tag"><span class="hud-dot"></span>OPTICAL</span>
+              </div>
+              <div class="cell-media-wrap">
+                <img src="https://images.unsplash.com/photo-1637250096679-c10f2751def8?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTgxNjI1fDB8MXxzZWFyY2h8MXx8Y2luZW1hdG9ncmFwaHklMjBzdHVkaW98ZW58MHwwfHx8MTc5ODg3MzAxNnww&ixlib=rb-4.1.0&q=80&w=1080" alt="Cinematography studio camera lenses and precision lighting setup" class="cell-media" />
+                <canvas class="oscilloscope-canvas"></canvas>
+                <div class="crosshair-reticle"></div>
+                <div class="cell-scanline-mask"></div>
+              </div>
+              <div class="cell-meta">
+                <div class="cell-meta-top">
+                  <span class="cell-index">REEL // 002</span>
+                  <span class="cell-duration">02:44:18</span>
+                </div>
+                <h2 class="cell-title">ANAMORPHIC RIGGING CINE</h2>
+                <div class="cell-stats">
+                  <span class="stat-mono">APERTURE: <span class="val-good">T1.3 COOKE PRIME</span></span>
+                  <span class="accent-tag">35MM STAGE</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Cell 03 -->
+          <article class="film-cell" data-index="2" data-title="TERRESTRIAL CARRIER FEED" data-carrier="CH-03 // 880 Hz">
+            <div class="cell-bezel">
+              <div class="cell-header-hud">
+                <span class="hud-tag">SIG-IN: 880 Hz</span>
+                <span class="hud-live-tag"><span class="hud-dot"></span>BROADCAST</span>
+              </div>
+              <div class="cell-media-wrap">
+                <img src="https://images.unsplash.com/photo-1573399054516-90665ecc44be?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTgxNjI1fDB8MXxzZWFyY2h8MXx8YW5hbG9nJTIwYnJvYWRjYXN0fGVufDB8MHx8fDE3OTg4NzMwMTd8MA&ixlib=rb-4.1.0&q=80&w=1080" alt="Vintage analog television stack transmitting noisy broadcast signal" class="cell-media" />
+                <canvas class="oscilloscope-canvas"></canvas>
+                <div class="crosshair-reticle"></div>
+                <div class="cell-scanline-mask"></div>
+              </div>
+              <div class="cell-meta">
+                <div class="cell-meta-top">
+                  <span class="cell-index">REEL // 003</span>
+                  <span class="cell-duration">07:05:52</span>
+                </div>
+                <h2 class="cell-title">TERRESTRIAL CARRIER FEED</h2>
+                <div class="cell-stats">
+                  <span class="stat-mono">TRANSMISSION: <span class="val-good">UHF CH-48</span></span>
+                  <span class="accent-tag">RF TELEMETRY</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Cell 04 -->
+          <article class="film-cell" data-index="3" data-title="ANALOG RESONANCE CHAMBER" data-carrier="CH-04 // 210 Hz">
+            <div class="cell-bezel">
+              <div class="cell-header-hud">
+                <span class="hud-tag">SIG-IN: 210 Hz</span>
+                <span class="hud-live-tag"><span class="hud-dot"></span>STUDIO TAPE</span>
+              </div>
+              <div class="cell-media-wrap">
+                <img src="https://images.unsplash.com/photo-1600148272607-7bbf03a40d3b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTgxNjI1fDB8MXxzZWFyY2h8MXx8bW9kdWxhciUyMHN5bnRoZXNpemVyfGVufDB8MHx8fDE3OTg4NzMwMTZ8MA&ixlib=rb-4.1.0&q=80&w=1080" alt="Modular Synthesizer patch matrix and oscillograph dial" class="cell-media" />
+                <canvas class="oscilloscope-canvas"></canvas>
+                <div class="crosshair-reticle"></div>
+                <div class="cell-scanline-mask"></div>
+              </div>
+              <div class="cell-meta">
+                <div class="cell-meta-top">
+                  <span class="cell-index">REEL // 004</span>
+                  <span class="cell-duration">03:22:10</span>
+                </div>
+                <h2 class="cell-title">ANALOG RESONANCE CHAMBER</h2>
+                <div class="cell-stats">
+                  <span class="stat-mono">TAPE SPEED: <span class="val-good">30 IPS REVOX</span></span>
+                  <span class="accent-tag">MAGNETIC MEDIA</span>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Perforated 35mm Sprocket Bottom Line -->
+        <div class="film-sprockets bottom-sprockets" aria-hidden="true"></div>
+
+        <!-- Floating HUD Stage Overlay Guidance -->
+        <div class="stage-hud-bar">
+          <span class="hud-status-chip"><span class="pulse-ring"></span>DIRECT SCRUB ACTIVE</span>
+          <div class="pan-hint">
+            <span class="key-symbol">&larr;</span>
+            <span>DRAG CONSOLE OR SCRUB TIMECODE RULER</span>
+            <span class="key-symbol">&rarr;</span>
+          </div>
+          <span class="hud-fps-pill">59.94 FPS DROP-FRAME</span>
+        </div>
+      </section>
+    </main>
+
+    <!-- Bisecting Horizontal Timecode Axis & Mastering Scrub Ruler -->
+    <section class="timecode-bisect-axis" id="axis-ruler" aria-label="SMPTE Timecode Scrub Timeline">
+      <div class="ruler-stripes" id="ruler-ticks"></div>
+      <div class="scrubber-playhead" id="playhead-cursor">
+        <div class="playhead-flag">
+          <span class="smpte-display" id="live-smpte">00:37:14:18</span>
+          <span class="frame-flag">SMPTE LOCK</span>
+        </div>
+        <div class="playhead-hairline"></div>
+      </div>
+    </section>
+
+    <!-- Master Console Footer Deck -->
+    <footer class="console-footer">
+      <div class="footer-block">
+        <span class="footer-dim-tag">ACTIVE CUT:</span>
+        <span class="footer-bright-tag" id="active-clip-label">POLYPHONIC VOLTAGE ARC [001]</span>
+      </div>
+      <div class="footer-block center-block">
+        <div class="audio-status-pill">
+          <span class="pulse-dot"></span>
+          <span id="audio-carrier-readout">AUDIO BUS ONLINE // DISCRETE STEREO CORRELATION +0.94</span>
+        </div>
+      </div>
+      <div class="footer-block end-block">
+        <span class="footer-dim-tag">DSP LATENCY:</span>
+        <span class="footer-bright-tag accent">0.84 MS [BUFFER: 64]</span>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Collapsible Floating Effect Info Badge -->
+  <div class="effect-badge-container" id="effect-badge">
+    <button class="effect-badge-toggle" id="badge-toggle" aria-expanded="false">
+      <span class="badge-led"></span>
+      <span class="badge-title-short">EFFECT: OSCILLO-MASK</span>
+      <span class="badge-chevron">▲</span>
+    </button>
+    <div class="effect-badge-drawer" id="badge-drawer">
+      <div class="badge-inner-body">
+        <div class="badge-meta-row">
+          <span class="badge-spec-label">SIGNATURE EFFECT</span>
+          <span class="badge-signature-name">Acoustic Phosphor Oscilloscope Wave-Mask</span>
+        </div>
+        <p class="badge-summary-text">
+          Hovering over streaming media tiles projects a responsive vector soundwave ribbon that modulates its amplitude based on pointer acceleration, continuously slicing video frames through high-precision CRT scanlines.
+        </p>
+        <div class="badge-telemetry-row">
+          <span>PHOSPHOR: P31 GREEN</span>
+          <span>ACCELERATION: <strong id="telemetry-accel">0.00 px/ms</strong></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
